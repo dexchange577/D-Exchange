@@ -11852,7 +11852,7 @@ body.dark .dx-u2u-launch{background:linear-gradient(110deg,#1b2941,#203b43);colo
           <button id="dxAfnCopyAccount" type="button" class="outline" style="width:100%;min-height:42px">⧉ ${tx('شمېره کاپي کړئ','کاپی شماره','Copy number')}</button>
         </div>
         <div class="field"><label>${tx('د ډیپازېټ اندازه (لږ تر لږه','مقدار واریز (حداقل','Deposit amount (minimum')} ${min} AFN)</label><input id="depAmt" type="number" min="${min}" step="0.01" inputmode="decimal" placeholder="${min}.00"><small class="muted">${tx('لږ تر لږه ډیپازېټ','حداقل مبلغ واریز','Minimum deposit')}: ${min} AFN</small></div>
-        <div class="field"><label>${tx('ستاسې د HesabPay حساب شمېره','شماره حساب‌پی شما','Your HesabPay account number')}</label><input id="dxAfnSenderNumber" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="${tx('خپله د HesabPay شمېره ولیکئ','شماره حساب‌پی خود را وارد کنید','Enter your HesabPay account number')}"><small class="muted">${tx('هغه شمېره ولیکئ چې له هغې مو پیسې لېږلې دي.','شماره‌ای را وارد کنید که از آن پول فرستاده‌اید.','Enter the account number you sent the payment from.')}</small></div>
+        <div class="field"><label>${tx('ستاسې د HesabPay حساب شمېره','شماره حساب‌پی شما','Your HesabPay account number')}</label><input id="dxAfnSenderNumber" type="text" maxlength="120" autocomplete="off" inputmode="text" dir="ltr" placeholder="${tx('خپله د HesabPay شمېره ولیکئ','شماره حساب‌پی خود را وارد کنید','Enter your HesabPay account number')}"><small class="muted">${tx('هغه شمېره ولیکئ چې له هغې مو پیسې لېږلې دي.','شماره‌ای را وارد کنید که از آن پول فرستاده‌اید.','Enter the account number you sent the payment from.')}</small></div>
         <div class="field"><label>${tx('د HesabPay د معاملې پېژندشمېره (Transaction ID)','شناسه تراکنش حساب‌پی (Transaction ID)','HesabPay Transaction ID')}</label><input id="dxAfnTransactionId" type="text" maxlength="160" autocomplete="off" inputmode="text" dir="ltr" placeholder="${tx('د معاملې پېژندشمېره ولیکئ','شناسه تراکنش را وارد کنید','Enter transaction ID')}"></div>
         <div class="notice">${tx('لومړی پورته HesabPay شمېرې ته افغانۍ ولېږئ. وروسته د هماغې تادیې Transaction ID او اندازه دلته ولیکئ. د اډمین تر تایید مخکې به ستاسې بیلانس نه زیاتېږي.','ابتدا مبلغ را به شماره حساب‌پی بالا انتقال دهید. سپس شناسه تراکنش و مقدار همان پرداخت را اینجا وارد کنید. موجودی شما پیش از تأیید مدیر افزایش نمی‌یابد.','First send AFN to the HesabPay number above. Then enter that payment’s Transaction ID and amount here. Your balance will not be credited until an admin approves it.')}</div>
         <div class="dx-afn-actions"><button class="primary gold" type="button" onclick="dxDepositAFN()">💳 ${tx('د ډیپازېټ غوښتنه ثبت کړئ','ثبت درخواست واریز','Submit deposit request')}</button><button class="outline" type="button" onclick="openView('transactions')" title="${tx('د معاملاتو تاریخچه','تاریخچه تراکنش‌ها','Transaction history')}">🧾</button></div>
@@ -11869,25 +11869,35 @@ body.dark .dx-u2u-launch{background:linear-gradient(110deg,#1b2941,#203b43);colo
     const providerTx=String(document.getElementById('dxAfnTransactionId')?.value||'').trim();
     if(!u?.id)return toast(tx('مهرباني وکړئ بېرته خپل حساب ته ننوځئ.','لطفاً دوباره وارد حساب خود شوید.','Please log in again.'));
     if(!Number.isFinite(amount)||amount<10||Math.round(amount*100)!==amount*100)return toast(tx('لږ تر لږه اندازه 10 AFN ده؛ اندازه تر دوو اعشاریو پورې ولیکئ.','حداقل مبلغ 10 AFN است؛ مقدار را تا دو رقم اعشار وارد کنید.','Minimum amount is 10 AFN; enter up to two decimal places.'));
-    const normalizedSender=senderNumber.replace(/[\\s-]/g,'');
-    if(!/^\\+?[0-9]{8,15}$/.test(normalizedSender))return toast(tx('مهرباني وکړئ خپله د HesabPay حساب شمېره په سمه توګه ولیکئ.','لطفاً شماره حساب‌پی خود را به‌درستی وارد کنید.','Please enter a valid HesabPay account number.'));
-    if(!providerTx||providerTx.length<4||providerTx.length>160||!/^[A-Za-z0-9._:/-]+$/.test(providerTx))return toast(tx('مهرباني وکړئ د HesabPay سم Transaction ID ولیکئ.','لطفاً شناسه تراکنش معتبر حساب‌پی را وارد کنید.','Please enter a valid HesabPay Transaction ID.'));
+    const normalizedSender=senderNumber;
+    if(!normalizedSender||normalizedSender.length>120||/[\u0000-\u001F\u007F]/.test(normalizedSender))return toast(tx('مهرباني وکړئ د HesabPay حساب شمېره یا پېژند ولیکئ.','لطفاً شماره یا شناسه حساب‌پی را وارد کنید.','Please enter your HesabPay account number or identifier.'));
+    // HesabPay receipt IDs are numeric and longer than 10 digits. A leading # is optional (copy marker only).
+    const normalizedProviderTx=providerTx.replace(/^#/,'').trim();
+    if(!/^[0-9]{11,160}$/.test(normalizedProviderTx))return toast(tx('د HesabPay Transaction ID باید له ۱۰ څخه زیات عددونه ولري؛ د # نښه اختیاري ده.','شناسه تراکنش حساب‌پی باید بیش از ۱۰ رقم باشد؛ علامت # اختیاری است.','HesabPay Transaction ID must contain more than 10 digits; the # symbol is optional.'));
     if(typeof dbReady!=='function'||!dbReady()||!window.supabaseClient?.rpc)return toast(tx('له خوندي Supabase سره اړیکه نشته.','اتصال امن به Supabase برقرار نیست.','Secure Supabase connection is required.'));
     const btn=document.querySelector('#depositMode .dx-afn-actions button.primary');
-    if(btn&&typeof busyButton==='function'&&!busyButton(btn,true,tx('لېږل کېږي...','در حال ارسال...','Submitting...')))return;
+    if(btn&&typeof busyButton==='function'&&!busyButton(btn,true,tx('غوښتنه ثبتېږي...','درخواست در حال ثبت است...','Submitting request...')))return;
     const idem=(window.crypto?.randomUUID?window.crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2));
     try{
-      const result=await supabaseClient.rpc('dx_submit_afn_deposit_txid',{p_amount:amount,p_transaction_id:providerTx,p_idempotency_key:idem,p_sender_number:normalizedSender});
+      const result=await supabaseClient.rpc('dx_submit_afn_deposit_txid',{p_amount:amount,p_transaction_id:normalizedProviderTx,p_idempotency_key:idem,p_sender_number:normalizedSender});
       if(result.error)throw result.error;
       const created=Array.isArray(result.data)?(result.data[0]||{}):(result.data||{});
       const txId=String(created.tx_id||'').trim();
       if(!txId)throw new Error('Deposit request was not created');
       u.tx=Array.isArray(u.tx)?u.tx:[];
-      u.tx.unshift({id:txId,txId,type:'Deposit',amount,currency:'AFN',from:'HesabPay sender: '+normalizedSender+' | Transaction ID: '+providerTx,to:DX_AFN_HESABPAY_ACCOUNT,status:'pending',approvalMode:'manual',providerTxId:providerTx,time:new Date().toISOString(),fee:0,balanceBefore:Number(u.balances?.AFN||0),balanceAfter:Number(u.balances?.AFN||0),meta:{manual_review:true,provider:'hesabpay',provider_transaction_id:providerTx,sender_account_number:normalizedSender,recipient_number:DX_AFN_HESABPAY_ACCOUNT}});
+      u.tx.unshift({id:txId,txId,type:'Deposit',amount,currency:'AFN',from:'HesabPay sender: '+normalizedSender+' | Transaction ID: '+normalizedProviderTx,to:DX_AFN_HESABPAY_ACCOUNT,status:'pending',approvalMode:'manual',providerTxId:normalizedProviderTx,time:new Date().toISOString(),fee:0,balanceBefore:Number(u.balances?.AFN||0),balanceAfter:Number(u.balances?.AFN||0),meta:{manual_review:true,provider:'hesabpay',provider_transaction_id:normalizedProviderTx,sender_account_number:normalizedSender,recipient_number:DX_AFN_HESABPAY_ACCOUNT}});
       save();
       toast(tx('د ډیپازېټ غوښتنه ثبت شوه؛ د اډمین تایید ته انتظار وکړئ.','درخواست واریز ثبت شد؛ منتظر تأیید مدیر باشید.','Deposit request submitted; awaiting admin approval.'))
       openView('depositHistory');
-    }catch(e){console.error('[D Exchange] AFN HesabPay TXID deposit:',e);toast(e?.message||tx('د ډیپازېټ غوښتنه ثبت نه شوه.','درخواست واریز ثبت نشد.','Deposit request could not be submitted.'))}
+    }catch(e){
+      const errorMessage=String(e?.message||e||'');
+      console.error('[D Exchange] AFN HesabPay TXID deposit:',e);
+      if(/afn_deposit_request_already_pending/i.test(errorMessage))toast(tx('ستاسې د AFN ډیپازېټ یوه پخوانۍ غوښتنه لا هم د تایید یا رد په تمه ده. تر هغې وروسته بله غوښتنه ثبتولی شئ.','یک درخواست قبلی واریز AFN شما هنوز در انتظار تأیید یا رد است. پس از تعیین وضعیت آن می‌توانید درخواست تازه ثبت کنید.','You already have an AFN deposit request awaiting approval or rejection. You can submit another request after it is decided.'));
+      else if(/hesabpay_transaction_id_already_used|transactions_afn_deposit_provider_tx_norm_uidx|duplicate key/i.test(errorMessage))toast(tx('دا Transaction ID مخکې ثبت شوی دی؛ بله تادیه وکاروئ.','این Transaction ID قبلاً ثبت شده است؛ شناسه پرداخت دیگری وارد کنید.','This Transaction ID has already been used. Enter a different one.'));
+      else if(/invalid_hesabpay_transaction_id/i.test(errorMessage))toast(tx('د HesabPay Transaction ID باید له ۱۰ څخه زیات عددونه ولري؛ # اختیاري دی.','شناسه تراکنش حساب‌پی باید بیش از ۱۰ رقم باشد؛ # اختیاری است.','HesabPay Transaction ID must contain more than 10 digits; # is optional.'));
+      else if(/invalid_sender_account/i.test(errorMessage))toast(tx('د حساب شمېره یا پېژند سم نه دی.','شماره یا شناسه حساب معتبر نیست.','The account number or identifier is invalid.'));
+      else toast(errorMessage||tx('د ډیپازېټ غوښتنه ثبت نه شوه.','درخواست واریز ثبت نشد.','Deposit request could not be submitted.'));
+    }
     finally{if(btn&&typeof busyButton==='function')busyButton(btn,false)}
   };
 })();
