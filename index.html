@@ -2339,11 +2339,11 @@ window.v20SubmitWithdraw=async function(){const u=current(),c=document.getElemen
     if(!c||!box)return;
     const cfg=await dbCurrency(c);
     if(dxIsAFN(c)){
-      box.innerHTML=`<div class="notice" style="margin-bottom:10px">د AFN ډیپازېټ لپاره پیسې دې دې HesabPay شمېرې ته ولېږئ: <b dir="ltr" style="font-size:18px">0771014470</b><button class="outline" type="button" style="margin-inline-start:8px" onclick="copyText('dxAfnDepositNumber')">کاپي</button><input id="dxAfnDepositNumber" value="0771014470" readonly style="position:absolute;left:-9999px;width:1px;height:1px"><br><small>د خپلې غوښتنې له اندازې سره سم پیسې ولېږئ، بیا د تادیې رسید عکس پورته کړئ.</small></div><div class="field"><label>AFN Amount</label><input id="depAmt" type="number" min="10" step="0.01" inputmode="decimal" placeholder="لږ تر لږه 10 AFN"><small class="muted">لږ تر لږه ډیپازېټ: 10 AFN</small></div><div class="field"><label>د تادیې رسید (JPG, PNG, WebP — تر 5MB)</label><input id="dxAfnReceipt" type="file" accept="image/jpeg,image/png,image/webp"></div><div class="notice">دا ډیپازېټ لاسي تایید لري. د رسید له کتلو وروسته به اډمین ستاسې حساب ته پیسې اضافه کړي.</div><button class="primary gold" style="width:100%" onclick="dxDepositAFN()">📤 د ډیپازېټ غوښتنه ثبت کړئ</button>`;
+      box.innerHTML=`<div class="notice" style="margin-bottom:10px">د AFN ډیپازېټ لپاره پیسې دې دې HesabPay شمېرې ته ولېږئ: <b dir="ltr" style="font-size:18px">132641191984</b><button class="outline" type="button" style="margin-inline-start:8px" onclick="copyText('dxAfnDepositNumber')">کاپي</button><input id="dxAfnDepositNumber" value="132641191984" readonly style="position:absolute;left:-9999px;width:1px;height:1px"><br><small>د خپلې غوښتنې له اندازې سره سم پیسې ولېږئ، بیا د تادیې رسید عکس پورته کړئ.</small></div><div class="field"><label>AFN Amount</label><input id="depAmt" type="number" min="10" step="0.01" inputmode="decimal" placeholder="لږ تر لږه 10 AFN"><small class="muted">لږ تر لږه ډیپازېټ: 10 AFN</small></div><div class="field"><label>د تادیې رسید (JPG, PNG, WebP — تر 5MB)</label><input id="dxAfnReceipt" type="file" accept="image/jpeg,image/png,image/webp"></div><div class="notice">دا ډیپازېټ لاسي تایید لري. د رسید له کتلو وروسته به اډمین ستاسې حساب ته پیسې اضافه کړي.</div><button class="primary gold" style="width:100%" onclick="dxDepositAFN()">📤 د ډیپازېټ غوښتنه ثبت کړئ</button>`;
       return;
     }
     if(c==='USDT'){
-      box.innerHTML=`<div class="notice">Network: <b>BEP20</b></div><div class="field"><label>${c} BEP20 Deposit Address</label><div style="display:flex;gap:7px"><input id="depAddress" readonly placeholder="Loading address..."><button class="outline" type="button" onclick="refreshCryptoDepositAddress()">🔄</button><button class="outline" onclick="copyText('depAddress')">${tr('Copy')}</button></div></div><small class="muted">یوازې همدې BEP20 ادرس ته ${c} ولېږئ.</small>`;
+      box.innerHTML=`<div class="notice">Network: <b>BEP20</b></div><div class="field"><label>${c} BEP20 Deposit Address</label><div style="display:flex;gap:7px"><input id="depAddress" readonly placeholder="${state?.lang==='en'?'Loading address...':state?.lang==='fa'?'در حال بارگذاری آدرس...':'پته پورته کېږي...'}"><button class="outline" type="button" onclick="refreshCryptoDepositAddress()">🔄</button><button class="outline" onclick="copyText('depAddress')">${tr('Copy')}</button></div></div><small class="muted">یوازې همدې BEP20 ادرس ته ${c} ولېږئ.</small>`;
       try{
         const d=await window.dxGateway('/usdt/deposit-address',{});
         const addr=d?.data?.address||'';
@@ -3106,7 +3106,7 @@ window.renderDepositMode=async function(){
   const c=document.getElementById('depCur')?.value,box=document.getElementById('depositMode');
   if(!c||!box)return;
   if(c!=='USDT')return dxOriginalDeposit?.apply(this,arguments);
-  box.innerHTML=`<div class="notice">Network: <b>BEP20</b></div><div class="field"><label>${c} BEP20 Deposit Address</label><div style="display:flex;gap:7px"><input id="depAddress" readonly placeholder="Loading address..."><button class="outline" onclick="copyText('depAddress')">${tr('Copy')}</button></div></div><div class="dx-qr-wrap"><div id="dxDepQr" class="dx-qr-box"></div><div class="dx-qr-caption">Scan this QR to send ${esc(c)} on BEP20. Only send ${esc(c)} to this address.</div></div><small class="muted">یوازې همدې BEP20 ادرس ته ${c} ولېږئ.</small>`;
+  box.innerHTML=`<div class="notice">Network: <b>BEP20</b></div><div class="field"><label>${c} BEP20 Deposit Address</label><div style="display:flex;gap:7px"><input id="depAddress" readonly placeholder="${state?.lang==='en'?'Loading address...':state?.lang==='fa'?'در حال بارگذاری آدرس...':'پته پورته کېږي...'}"><button class="outline" onclick="copyText('depAddress')">${tr('Copy')}</button></div></div><div class="dx-qr-wrap"><div id="dxDepQr" class="dx-qr-box"></div><div class="dx-qr-caption">Scan this QR to send ${esc(c)} on BEP20. Only send ${esc(c)} to this address.</div></div><small class="muted">یوازې همدې BEP20 ادرس ته ${c} ولېږئ.</small>`;
   try{
     const d=await (typeof gateway==='function'?window.dxGateway('/usdt/deposit-address',{}):Promise.reject(new Error('Gateway unavailable')));
     const addr=d?.data?.address||'';
@@ -3517,7 +3517,7 @@ window.renderDepositMode=async function(){
   const c=document.getElementById('depCur')?.value,box=document.getElementById('depositMode');
   if(!c||!box)return;
   if(c==='USDT'){
-    box.innerHTML=`<div class="notice">Network: <b>BEP20</b></div><div class="field"><label>${esc(c)} BEP20 Deposit Address</label><div style="display:flex;gap:7px"><input id="depAddress" readonly placeholder="Loading address..."><button class="outline" onclick="copyText('depAddress')">${tr('Copy')}</button></div></div><small class="muted">یوازې همدې BEP20 ادرس ته ${esc(c)} ولېږئ.</small>`;
+    box.innerHTML=`<div class="notice">Network: <b>BEP20</b></div><div class="field"><label>${esc(c)} ${state?.lang==='en'?'BEP20 Deposit Address':state?.lang==='fa'?'آدرس واریز BEP20':'د BEP20 ډیپازېټ پته'}</label><div style="display:flex;gap:7px"><input id="depAddress" readonly placeholder="${state?.lang==='en'?'Loading address...':state?.lang==='fa'?'در حال بارگذاری آدرس...':'پته پورته کېږي...'}"><button class="outline" onclick="copyText('depAddress')">${tr('Copy')}</button></div></div><small class="muted">یوازې همدې BEP20 ادرس ته ${esc(c)} ولېږئ.</small>`;
     const el=document.getElementById('depAddress');
     try{
       const u=typeof current==='function'?current():null;
@@ -3530,7 +3530,7 @@ window.renderDepositMode=async function(){
     }catch(e){
       if(el)el.value='';
       console.error('[DX API] Crypto Gateway deposit address:',e);
-      toast('Crypto Gateway API: '+(e?.message||String(e)));
+      toast((state?.lang==='en'?'Crypto Gateway API: ':state?.lang==='fa'?'خطای درگاه کریپتو: ':'د Crypto Gateway API ستونزه: ')+(e?.message||String(e)));
     }
     return;
   }
@@ -3596,10 +3596,10 @@ window.dxDepositAFN=async function(){
     const created=Array.isArray(cr.data)?(cr.data[0]||{}):(cr.data||{}),txId=String(created.tx_id||'').trim();
     if(!txId)throw new Error('Deposit request was not created');
     u.tx=Array.isArray(u.tx)?u.tx:[];
-    u.tx.unshift({id:txId,txId,type:'Deposit',amount:a,currency:'AFN',from:'HesabPay',to:'0771014470',status:'pending',approvalMode:'manual',time:new Date().toISOString(),fee:0,balanceBefore:Number(u.balances?.AFN||0),balanceAfter:Number(u.balances?.AFN||0),meta:{manual_review:true,receipt_bucket:'afn-deposit-receipts',receipt_path:uploadedPath,recipient_number:'0771014470',sender_account_number:senderNumber}});
+    u.tx.unshift({id:txId,txId,type:'Deposit',amount:a,currency:'AFN',from:'HesabPay',to:'132641191984',status:'pending',approvalMode:'manual',time:new Date().toISOString(),fee:0,balanceBefore:Number(u.balances?.AFN||0),balanceAfter:Number(u.balances?.AFN||0),meta:{manual_review:true,receipt_bucket:'afn-deposit-receipts',receipt_path:uploadedPath,recipient_number:'132641191984',sender_account_number:senderNumber}});
     save();if(typeof dbSyncCurrent==='function')dbSyncCurrent().catch(e=>console.warn('[DX AFN deposit sync]',e));
-    toast('د ډیپازېټ غوښتنه ثبت شوه؛ د اډمین تایید ته انتظار وکړئ.');openView('depositHistory');
-  }catch(e){console.error('[D Exchange] Manual AFN Deposit:',e);if(uploadedPath){try{await supabaseClient.storage.from('afn-deposit-receipts').remove([uploadedPath]);}catch(_){}}toast(e?.message||'د ډیپازېټ غوښتنه ثبت نه شوه.');}
+    toast(tx('د ډیپازېټ غوښتنه ثبت شوه؛ د اډمین تایید ته انتظار وکړئ.','درخواست واریز ثبت شد؛ منتظر تأیید مدیر باشید.','Deposit request submitted; awaiting admin approval.'));openView('depositHistory');
+  }catch(e){console.error('[D Exchange] Manual AFN Deposit:',e);if(uploadedPath){try{await supabaseClient.storage.from('afn-deposit-receipts').remove([uploadedPath]);}catch(_){}}toast(e?.message||tx('د ډیپازېټ غوښتنه ثبت نه شوه.','درخواست واریز ثبت نشد.','Deposit request could not be submitted.'));}
   finally{if(btn)busyButton(btn,false)}
 };
 
@@ -5188,7 +5188,7 @@ window.v24ClaimGift=async function(){const u=(typeof current==='function'?curren
       </style>
       <div class="dx-afn-compact">
         <div class="dx-afn-balance"><span>${T('Your current AFN balance')}</span><b>${bal.toLocaleString(undefined,{maximumFractionDigits:8})} AFN</b></div>
-        <div class="dx-afn-recipient"><span>د HesabPay د ترلاسه کولو شمېره</span><strong dir="ltr">0771014470</strong></div>
+        <div class="dx-afn-recipient"><span>د HesabPay د ترلاسه کولو شمېره</span><strong dir="ltr">132641191984</strong></div>
         <div class="field"><label>د ډیپازېټ اندازه (لږ تر لږه ۱۰ AFN)</label><input id="depAmt" type="number" min="10" step="0.01" inputmode="decimal" placeholder="10.00"></div>
         <div class="field"><label>ستاسې د HesabPay لېږونکي حساب شمېره</label><input id="dxAfnSenderNumber" type="tel" inputmode="tel" placeholder="07XXXXXXXX" dir="ltr"></div>
         <div class="field" style="grid-column:1/-1">
@@ -6595,7 +6595,7 @@ window.addEventListener('load',function(){if(document.documentElement.classList.
     if(!r)return toast('Deposit transaction not found');
     const st=statusOf(r),meta=r.m,can=st==='pending';
     showModal(`<section class="dxhp-page"><button class="outline" onclick="dxHesabPayDeposits()">← Back to deposits</button><header class="dxhp-hero" style="margin-top:10px"><img src="${logo}" alt="HesabPay"><div><small>D EXCHANGE · ADMIN</small><h3>Deposit Details</h3><p>${escH(r.name)} · ${escH(r.email)}</p></div></header>
-      <div class="dxhp-detail"><div><small>Amount</small><b>${Number(r.t.amount||0).toLocaleString()} AFN</b></div><div><small>Status</small><b class="dxhp-badge ${st}">${st}</b></div><div><small>Sender account number</small><b>${escH(meta.sender_account_number||r.t.from||r.t.from_value||'—')}</b></div><div><small>Receiving number</small><b>0771014470</b></div><div><small>Transaction ID</small><b>${escH(txId)}</b></div><div><small>Date</small><b>${escH(r.t.time||r.t.created_at||'—')}</b></div></div>
+      <div class="dxhp-detail"><div><small>Amount</small><b>${Number(r.t.amount||0).toLocaleString()} AFN</b></div><div><small>Status</small><b class="dxhp-badge ${st}">${st}</b></div><div><small>Sender account number</small><b>${escH(meta.sender_account_number||r.t.from||r.t.from_value||'—')}</b></div><div><small>Receiving number</small><b>132641191984</b></div><div><small>Transaction ID</small><b>${escH(txId)}</b></div><div><small>Date</small><b>${escH(r.t.time||r.t.created_at||'—')}</b></div></div>
       <button type="button" class="outline" style="width:100%;margin:10px 0" onclick="dxAdminViewAfnReceipt('${escH(userId)}','${escH(txId)}')">🧾 View deposit receipt</button>
       ${can?`<div class="dxhp-actions"><button type="button" class="dxhp-reject" onclick="dxHesabPayDecision('${escH(userId)}','${escH(txId)}','rejected')">Reject</button><button type="button" class="dxhp-approve" onclick="dxHesabPayDecision('${escH(userId)}','${escH(txId)}','confirmed')">Approve</button></div>`:''}
       <button class="outline" style="width:100%;margin-top:10px" onclick="closeModal()">Close</button></section>`);
@@ -8689,45 +8689,45 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
 
     box.innerHTML=`
-      <div class="notice">Network: <b>BEP20 / BSC</b></div>
+      <div class="notice">${state?.lang==='en'?'Network':state?.lang==='fa'?'شبکه':'شبکه'}: <b>BEP20 / BSC</b></div>
       <div class="field">
-        <label>${esc(c)} BEP20 Deposit Address</label>
+        <label>${esc(c)} ${state?.lang==='en'?'BEP20 Deposit Address':state?.lang==='fa'?'آدرس واریز BEP20':'د BEP20 ډیپازېټ پته'}</label>
         <div style="display:flex;gap:7px;align-items:center">
-          <input id="depAddress" readonly placeholder="Loading address..." style="flex:1">
-          <button class="outline" type="button" onclick="refreshCryptoDepositAddress()" title="Refresh address" aria-label="Refresh deposit address">🔄</button><button class="outline" type="button" onclick="copyText('depAddress')">${tr('Copy')}</button>
+          <input id="depAddress" readonly placeholder="${state?.lang==='en'?'Loading address...':state?.lang==='fa'?'در حال بارگذاری آدرس...':'پته پورته کېږي...'}" style="flex:1">
+          <button class="outline" type="button" onclick="refreshCryptoDepositAddress()" title="${state?.lang==='en'?'Refresh address':state?.lang==='fa'?'تازه‌سازی آدرس':'پته تازه کړئ'}" aria-label="${state?.lang==='en'?'Refresh deposit address':state?.lang==='fa'?'تازه‌سازی آدرس واریز':'د ډیپازېټ پته تازه کړئ'}">🔄</button><button class="outline" type="button" onclick="copyText('depAddress')">${tr('Copy')}</button>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0">
         <div id="dxDepQr" style="min-width:180px;min-height:180px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px">
-          <small class="muted">QR Code loading...</small>
+          <small class="muted">${state?.lang==='en'?'QR code loading...':state?.lang==='fa'?'کد QR در حال بارگذاری است...':'QR کوډ پورته کېږي...'}</small>
         </div>
-        <small class="muted" style="text-align:center">Scan this QR to send ${esc(c)} on BEP20.</small>
+        <small class="muted" style="text-align:center">${state?.lang==='en'?`Scan this QR to send ${esc(c)} on BEP20.`:state?.lang==='fa'?`برای ارسال ${esc(c)} از طریق شبکه BEP20 این کد را اسکن کنید.`:`د ${esc(c)} د لېږلو لپاره دا QR کوډ د BEP20 شبکې له لارې سکین کړئ.`}</small>
       </div>
-      <small class="muted">یوازې همدې BEP20 ادرس ته ${esc(c)} ولېږئ. د بلې شبکې استعمال مه کوئ.</small>
+      <small class="muted">${state?.lang==='en'?`Send ${esc(c)} only to this BEP20 address. Do not use another network.`:state?.lang==='fa'?`فقط ${esc(c)} را به همین آدرس BEP20 ارسال کنید. از شبکه دیگری استفاده نکنید.`:`یوازې ${esc(c)} همدې BEP20 پتې ته ولېږئ. بله شبکه مه کاروئ.`}</small>
     `;
 
     try{
       const u=typeof current==='function' ? current() : null;
-      if(!u?.id) throw new Error('User session is not ready');
+      if(!u?.id) throw new Error(state?.lang==='en'?'User session is not ready':state?.lang==='fa'?'نشست کاربر آماده نیست':'د کارونکي حساب لا چمتو نه دی');
       let d;
       if(typeof window.dxLoadUsdtDepositAddress==='function'){
         d=await window.dxLoadUsdtDepositAddress();
       }else if(typeof window.dxGateway==='function'){
         d=await window.dxGateway('/usdt/deposit-address',{});
       }else{
-        throw new Error('Secure Gateway is unavailable');
+        throw new Error(state?.lang==='en'?'Secure Gateway is unavailable':state?.lang==='fa'?'درگاه امن در دسترس نیست':'خوندي Gateway شتون نه لري');
       }
       const addr=String(d?.data?.address||d?.data?.deposit_address||d?.address||d?.deposit_address||'').trim();
-      if(!addr) throw new Error(d?.message||d?.error||'Crypto Gateway did not return a deposit address');
+      if(!addr) throw new Error(d?.message||d?.error||(state?.lang==='en'?'Crypto Gateway did not return a deposit address':state?.lang==='fa'?'درگاه کریپتو آدرس واریز را برنگرداند':'Crypto Gateway د ډیپازېټ پته بېرته ورنه کړه'));
       const el=document.getElementById('depAddress'); if(el) el.value=addr;
       const qr=document.getElementById('dxDepQr');
       if(typeof window.dxRenderAddressQR==='function') window.dxRenderAddressQR('dxDepQr',addr);
-      else if(qr) qr.innerHTML='<small class="muted">QR generator is unavailable.</small>';
+      else if(qr) qr.innerHTML='<small class="muted">'+(state?.lang==='en'?'QR generator is unavailable.':state?.lang==='fa'?'تولیدکننده QR در دسترس نیست.':'د QR جوړوونکی شتون نه لري.')+'</small>';
     }catch(e){
       const el=document.getElementById('depAddress'); if(el) el.value='';
-      const qr=document.getElementById('dxDepQr'); if(qr) qr.innerHTML='<small class="muted">Address could not be loaded.</small>';
+      const qr=document.getElementById('dxDepQr'); if(qr) qr.innerHTML='<small class="muted">'+(state?.lang==='en'?'Address could not be loaded.':state?.lang==='fa'?'آدرس بارگذاری نشد.':'پته پورته نه شوه.')+'</small>';
       console.warn('[D Exchange] crypto deposit address:',e);
-      toast('Crypto Gateway API: '+(e?.message||String(e)));
+      toast((state?.lang==='en'?'Crypto Gateway API: ':state?.lang==='fa'?'خطای درگاه کریپتو: ':'د Crypto Gateway API ستونزه: ')+(e?.message||String(e)));
     }
   };
 })();
@@ -9293,14 +9293,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var serviceItems=[
       say('د AFN او USDT تبادله او د نرخونو کتنه','AFN and USDT exchange and rate viewing','تبادله AFN و USDT و مشاهده نرخ‌ها'),
       say('Swap او د معاملاتو د تاریخچې کتنه','Swap and transaction history','تبدیل ارز و تاریخچه معاملات'),
-      say('د Deposit او Withdraw اتومات پروسس، د خدمت د موجوده تنظیماتو له مخې','Automatic deposit and withdrawal processing, according to current service settings','پردازش خودکار واریز و برداشت مطابق تنظیمات موجود خدمات'),
-      say('Easylod غوښتنې د اډمین له لوري لاسي تایید ته اړتیا لري','Easylod requests require manual administrator approval','درخواست‌های Easylod به تأیید دستی مدیر نیاز دارند')
+      say('د AFN ډیپازېټ د HesabPay له لارې د لېږونکي حساب شمېرې، Transaction ID او اندازې په ثبتولو او د اډمین تر تایید وروسته ترسره کېږي؛ د USDT ډیپازېټ د BEP20 له لارې دی. د ایستلو پروسس د فعالو تنظیماتو تابع دی.','AFN deposits use HesabPay and require the sender account number, Transaction ID and amount; the request is credited after administrator review. USDT deposits use BEP20. Withdrawal processing depends on the active settings.','واریز AFN از طریق HesabPay با ثبت شماره حساب فرستنده، شناسه تراکنش و مبلغ انجام می‌شود و پس از بررسی مدیر منظور می‌گردد. واریز USDT از طریق BEP20 است. پردازش برداشت تابع تنظیمات فعال سیستم می‌باشد.'),
+      say('د Easylod غوښتنې د اړوند فعال تنظیم له مخې د اډمین لاسي تایید ته اړتیا لرلای شي. ATOMA PAY لا فعال نه دی او COMING SOON ښودل کېږي.','Easylod requests may require manual administrator approval according to their active configuration. ATOMA PAY is not operational and is marked COMING SOON.','درخواست‌های Easylod مطابق تنظیمات فعال آن ممکن است به تأیید دستی مدیر نیاز داشته باشند. ATOMA PAY هنوز فعال نیست و با وضعیت COMING SOON نمایش داده می‌شود.')
     ];
     var pointsTitle=say('امتیازونه او انعامونه','Points & Rewards','امتیازها و پاداش‌ها');
     var pointsText=say(
-      'کاروونکي د Referral، Swap، Easylod او Gift Code له لارې امتیازونه ترلاسه کولای شي. د امتیازونو د بدلولو امکان د سیستم د فعالو مقرراتو تابع دی؛ د بدلولو پر مهال AFN د کاروونکي د کارولو وړ بیلانس ته اضافه کېږي او د امتیازونو په بدلولو فیس نه اخیستل کېږي.',
-      'Users can earn points through Referral, Swap, Easylod and Gift Code. Point redemption is subject to the active system rules. When redeemed, AFN is added to the user’s available balance, with no fee charged for point redemption.',
-      'کاربران می‌توانند از طریق Referral، Swap، Easylod و Gift Code امتیاز به‌دست آورند. تبدیل امتیازها تابع مقررات فعال سیستم است. هنگام تبدیل، AFN به موجودی قابل استفاده کاربر افزوده می‌شود و برای تبدیل امتیازها کارمزد دریافت نمی‌شود.'
+      'کاروونکي د Referral له لارې نور کسان بللای شي او د Gift Code له لارې د شرایطو مطابق کوډ کارولای شي. د Referral، Swap او Easylod امتیازونه او د امتیازونو د AFN په بدلولو امکان، لږ تر لږه اندازه او انعامونه د سیستم د فعالو قواعدو تابع دي.','Users can invite others through Referral and redeem eligible Gift Codes under their stated conditions. Points for Referral, Swap and Easylod, as well as AFN point redemption, minimum redemption amounts and rewards, are subject to the active system rules.','کاربران می‌توانند از طریق Referral افراد دیگر را دعوت کنند و مطابق شرایط، Gift Code معتبر را استفاده کنند. امتیازهای Referral، Swap و Easylod و نیز تبدیل امتیازها به AFN، حداقل مقدار تبدیل و پاداش‌ها تابع قواعد فعال سیستم است.'
     );
     var contactTitle=say('اړیکه او ملاتړ','Contact & Support','تماس و پشتیبانی');
     var contactLabel=say('عمومي اړیکه','General contact','تماس عمومی');
@@ -9315,7 +9313,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       ['✉',contactLabel,'d.exchange.net@gmail.com','mailto:d.exchange.net@gmail.com'],
       ['🔔',emailLabel,'email@d-exchange.net','mailto:email@d-exchange.net'],
       ['◉',tgLabel,'t.me/D_Exchange_Notification','https://t.me/D_Exchange_Notification'],
-      ['◉',supportLabel,'@D_Exchange_Support_bot','https://t.me/D_Exchange_Support_bot'],
+      ['◉',supportLabel,'@Darwish_577','https://t.me/Darwish_577'],
       ['🌐',websiteLabel,'d-exchange.net','https://d-exchange.net/']
     ];
     var contactHtml=contactRows.map(function(r){return '<a class="dx-info-contact" href="'+safeEsc(r[3])+'" target="'+(r[3].indexOf('http')===0?'_blank':'_self')+'" rel="noopener noreferrer"><span class="dx-info-contact-icon" aria-hidden="true">'+r[0]+'</span><span><b>'+safeEsc(r[1])+'</b><small>'+safeEsc(r[2])+'</small></span></a>'}).join('');
@@ -9324,7 +9322,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       '<section class="dx-info-hero"><span class="dx-info-kicker">✦ D EXCHANGE · 2026</span><h2>'+safeEsc(title)+'</h2><p>'+safeEsc(intro)+'\n'+safeEsc(description)+'</p><div class="dx-info-founder"><span class="dx-info-founder-icon" aria-hidden="true">♙</span><span><b>'+safeEsc(founder)+'</b><small>'+safeEsc(say('یوازې آنلاین خدمت · له فزیکي دفتر پرته','Online-only service · No physical office','خدمات آنلاین · بدون دفتر فیزیکی'))+'</small></span></div></section>'+
       '<div class="dx-info-grid"><section class="dx-info-card"><h3><span aria-hidden="true">⇄</span>'+safeEsc(services)+'</h3><ul>'+serviceItems.map(function(s){return '<li>'+safeEsc(s)+'</li>'}).join('')+'</ul></section>'+
       '<section class="dx-info-card"><h3><span aria-hidden="true">★</span>'+safeEsc(pointsTitle)+'</h3><p>'+safeEsc(pointsText)+'</p></section>'+
-      '<section class="dx-info-card"><h3><span aria-hidden="true">⌂</span>'+safeEsc(metaTitle)+'</h3><p><b>'+safeEsc(say('ډومېن:','Domain:','دامنه:'))+'</b> d-exchange.net<br><b>'+safeEsc(say('جوړېدو کال:','Established:','سال ایجاد:'))+'</b> 2026<br><b>'+safeEsc(say('اوسنۍ نسخه:','Current version:','نسخه فعلی:'))+'</b> 0.0.1<br><b>'+safeEsc(say('سوپر اډمین ایمیل:','Super Admin email:','ایمیل سوپر ادمین:'))+'</b> d.exchange.net@gmail.com</p></section>'+
+      '<section class="dx-info-card"><h3><span aria-hidden="true">⌂</span>'+safeEsc(metaTitle)+'</h3><p><b>'+safeEsc(say('ډومېن:','Domain:','دامنه:'))+'</b> d-exchange.net<br><b>'+safeEsc(say('جوړېدو کال:','Established:','سال ایجاد:'))+'</b> 2026<br><b>'+safeEsc(say('اوسنۍ نسخه:','Current version:','نسخه فعلی:'))+'</b> 1.0.2<br><b>'+safeEsc(say('سوپر اډمین ایمیل:','Super Admin email:','ایمیل سوپر ادمین:'))+'</b> d.exchange.net@gmail.com</p></section>'+
       '<section class="dx-info-card"><h3><span aria-hidden="true">✉</span>'+safeEsc(contactTitle)+'</h3><div class="dx-info-contact-list">'+contactHtml+'</div></section></div>'+
       '<div class="dx-info-foot"><span>'+safeEsc(termsNote)+'</span><b>© 2026 D Exchange Digital Currency Exchange. All rights reserved.</b></div></div>';
   };
@@ -9421,7 +9419,8 @@ body.dark .dx-policy-page .dx-policy-section,body.dark .dx-policy-page .dx-polic
   ps:{terms:'شرایط او مقررات',privacy:'د محرمیت تګلاره',termsSub:'د D Exchange د خدماتو د کارولو اصول او مسؤلیتونه.',privacySub:'ستاسو د شخصي او مالي معلوماتو د ساتنې اصول.',back:'پروفایل ته بېرته',kicker:'D EXCHANGE · رسمي تګلاره',updated:'د رسمي اعلان له مخې تازه کېږي',termsIntro:'د D Exchange د حساب په جوړولو او خدماتو په کارولو سره، کاروونکی د لاندې شرایطو مراعاتولو ته ژمن کېږي. دا اصول د افغانستان او نړیوالو کاروونکو لپاره د اړوندو قوانینو په رعایت سره تطبیقېږي.',privacyIntro:'D Exchange د کاروونکو د شخصي او مالي معلوماتو محرمیت مهم ګڼي. معلومات یوازې د حساب، معاملاتو، امنیت او د خدماتو د وړاندې کولو لپاره د اړتیا تر کچې کارول کېږي.',sections:[
  ['د حساب جوړول او سم معلومات','کاروونکی باید خپل اصلي او سم معلومات وړاندې کړي، د خپل حساب او پاسورډ ساتنه وکړي، د بل چا حساب یا هویت بې‌اجازې ونه کاروي او له درغلۍ، د پیسو مینځلو او ناقانونه معاملاتو ډډه وکړي. د حساب جوړول د دې شرایطو منل ګڼل کېږي.'],
  ['لږ تر لږه عمر','د حساب جوړولو لپاره لږ تر لږه عمر ۱۵ کاله دی. کاروونکی باید د عمر په اړه سم معلومات ورکړي. د خدماتو کارول د هغه هېواد د تطبیق وړ قوانینو تابع هم دي؛ که قانون لوړ عمر یا د سرپرست رضایت غواړي، هماغه شرط به مراعاتېږي.'],
- ['د نرخونو او معاملاتو فیسونه','د کرنسۍ د پېرلو او پلورلو ثابت نرخونه د نرخونو په برخه کې ښکاري او اډمین یې تنظیموي. د هر ډول Withdraw لپاره د ۰٫۰۱ امریکایي ډالرو معادل فیس تطبیقېږي، خو د Easylod ایستنې له دې ثابت فیس څخه مستثنا ده. د Swap فیس یوازې هغه وخت اخیستل کېږي چې اډمین فعال کړی وي؛ که غیرفعال وي، فیس نه اخیستل کېږي. نور تطبیقېدونکي فیسونه به د تایید مخکې ښکاره کېږي. د فیس بدلونونه به د رسمي اعلان او نافذېدو د نېټې له مخې عملي کېږي.'],
+ ['د ملاتړ شوو اسعارو، نرخونو او فیسونو اصول','وېب‌سایټ AFN او USDT ملاتړ کوي. د پېر او پلور نرخونه د نرخونو په برخه کې ښکاري او اډمین یې تنظیموي. د AFN ایستلو فیس نشته. د USDT ایستلو فیس د ۱ تر ۵۰ USDT پورې ۰٫۰۱ USDT او له ۵۰ USDT څخه د زیاتو غوښتنو لپاره ۰٫۰۲ USDT دی؛ فیس د غوښتل شوې اندازې له دننه کمېږي، نو له حسابه د غوښتل شوې ټولې اندازې کسر کېږي او ترلاسه کوونکي ته خالصه اندازه رسېږي. د Easylod فیس د هغه له جلا فعال تنظیم سره سم دی. د Swap فیس یوازې هغه وخت اخیستل کېږي چې اډمین فعال کړی وي. د تطبیق وړ فیسونه باید د تایید مخکې وکتل شي.'],
+ ['ډیپازېټ او د تادیې طریقې','د AFN ډیپازېټ د HesabPay له لارې دی؛ کاروونکی باید د لېږونکي HesabPay حساب شمېره، د معاملې Transaction ID او اندازه ثبت کړي. غوښتنه د اډمین تر بیاکتنې او تایید مخکې بیلانس ته نه اضافه کېږي. د USDT ډیپازېټ موجوده BEP20 شبکه کاروي او باید یوازې د همدې شبکې له لارې ولېږل شي. ATOMA PAY اوس مهال فعال نه دی او د راتلونکي خدمت په توګه ښودل کېږي.'],
  ['د ادرس، کرنسۍ او شبکې د انتخاب مسؤلیت','کاروونکی باید د معاملې له تایید مخکې د ترلاسه کوونکي ادرس، کرنسي، شبکه او اندازه په دقت وګوري. د کاروونکي د ناسم ادرس، ناسمې کرنسۍ یا ناسمې شبکې له امله رامنځته شوی زیان د کاروونکي مسؤلیت دی او D Exchange یې مسؤلیت نه مني، د تطبیق وړ قانون په حدودو کې.'],
  ['د بلاک‌چېن معاملې نه راګرځېدل','هغه معامله چې د بلاک‌چېن په شبکه کې تایید شي، د بېرته راګرځولو، لغوه کولو یا ردولو امکان نه لري. کاروونکی باید ټول معلومات له تایید مخکې وارزوي. دا اصل په بلاک‌چېن کې تایید شوو معاملاتو تطبیقېږي؛ داخلي یا لا نه تایید شوې معاملې له دې سره یو شان نه دي.'],
  ['د حساب امنیت او د شکمن فعالیت کنټرول','کاروونکی باید پاسورډ او امنیتي معلومات خوندي وساتي او له مشکوکو لینکونو او جعلي پاڼو ډډه وکړي. د کاروونکي د بې‌احتیاطۍ له امله د حساب د غیرمجاز لاسرسي یا زیان مسؤلیت D Exchange نه مني، د قانون په حدودو کې. د شکمن فعالیت، احتمالي درغلۍ یا امنیتي خطر پر مهال سیستم حق لري حساب موقتاً وتړي یا ځینې خدمات محدود کړي او د بیاکتنې غوښتنه ومني.'],
@@ -9433,9 +9432,9 @@ body.dark .dx-policy-page .dx-policy-section,body.dark .dx-policy-page .dx-polic
  ],privacySections:[
  ['کوم معلومات کارول کېږي؟','د حساب او خدماتو لپاره اړین معلومات، د معاملاتو ریکارډونه، د امنیت اړوند معلومات او د ملاتړ له لارې د کاروونکي له خوا وړاندې شوي معلومات د اړوندې موخې لپاره کارول کېدای شي.'],
  ['د معلوماتو د کارولو موخه','معلومات د حساب د مدیریت، د معاملاتو د ترسره کولو او ثبت، د امنیت، د درغلۍ د مخنیوي، د ستونزو د حل او د خدماتو د وړاندې کولو لپاره کارول کېږي.'],
- ['د شخصي معلوماتو نه پلورل او نه شریکول','د D Exchange اصول دا دي چې د کاروونکو شخصي معلومات د اعلانونو یا مالي ګټې لپاره ونه پلورل شي او له نورو شرکتونو یا اشخاصو سره شریک نه شي. د خدماتو د تخنیکي چمتو کولو لپاره هم د شخصي معلوماتو شریکول نه وي موخه. که د تطبیق وړ قانون له مخې معلومات وړاندې کول الزامي شي، یوازې د قانوني مکلفیت په اړین حد کې اقدام کېږي.'],
- ['د معلوماتو امنیت','D Exchange د معلوماتو د ساتنې لپاره مناسب تخنیکي او اداري تدابیر په پام کې نیسي. پاسورډونه باید د قوي او خوندي hashing طریقې په مرسته وساتل شي؛ نور حساس معلومات باید د اړتیا او د سیستم د تخنیکي جوړښت مطابق خوندي شي. هېڅ انلاین سیستم مطلق امنیت نه شي تضمینولای.'],
- ['د معاملاتو تاریخ او مالي محرمیت','د کاروونکي بیلانس او د معاملاتو تاریخ باید نورو کاروونکو ته ښکاره نه وي. اډمین ته لاسرسی یوازې د حساب د مدیریت، امنیت، د شکمنو معاملاتو د څېړنې او د ستونزو د حل لپاره د اړتیا تر کچې وي.'],
+ ['د معلوماتو نه پلورل او د اړینو خدمت‌وړاندې کوونکو پروسس','د کاروونکو شخصي معلومات د اعلانونو یا مالي ګټې لپاره نه پلورل کېږي. د وېب‌سایټ د چلولو لپاره کېدای شي محدود اړین معلومات د کوربه‌توب، تادیاتو، بلاک‌چېن او تخنیکي خدمتونو له اړوندو وړاندې کوونکو سره یوازې د خدمت د ترسره کولو په اړین حد کې پروسس یا شریک شي. دا پروسس د اعلانونو لپاره د معلوماتو پلورل نه دي. د قانوني مکلفیت په صورت کې معلومات یوازې د قانون په اړین حد کې وړاندې کېدای شي.'],
+ ['د معلوماتو امنیت','D Exchange د معلوماتو د ساتنې لپاره د خپل تخنیکي جوړښت او اړتیاوو مطابق تدابیر کاروي. د معلوماتو د ساتنې ځانګړي تخنیکي جزئیات دلته نه تضمینېږي، او هېڅ انلاین سیستم مطلق امنیت نه شي تضمینولای.'],
+ ['د معاملاتو ریکارډونه او اډمین لاسرسی','د حساب او معاملاتو ریکارډونه د حساب د مدیریت، د معاملاتو د پروسس او ثبت، امنیت، د شکمنو فعالیتونو د څېړنې او د ستونزو د حل لپاره ساتل او کارول کېږي. اډمین کولای شي د خپلو دندو او اړینو عملیاتي موخو لپاره دغو ریکارډونو ته لاسرسی ولري؛ دا لاسرسی باید د اړتیا تر کچې محدود وي.'],
  ['د معلوماتو ساتل او حذفول','هغه شخصي معلومات چې نور ورته اړتیا نه وي، د تطبیق وړ قانون او تخنیکي اړتیاوو په پام کې نیولو سره حذف کېدای شي. اړین مالي او معاملاتي ریکارډونه د قانوني، حسابدارۍ او امنیتي اړتیاوو لپاره د اړوندې مودې په ترڅ کې ساتل کېدای شي. د حساب د حذف غوښتنه باید اډمین ته د روښانه او اصولي دلیل سره وړاندې شي.'],
  ['د قانوني غوښتنو استثنا','که د تطبیق وړ قانون یا د قانوني صلاحیت لرونکې ادارې معتبره غوښتنه د معلوماتو وړاندې کول الزامي کړي، D Exchange به موضوع د قانوني مکلفیت په اړین حد کې ارزوي.'],
  ['رسمي اړیکې او جعلي لینکونه','د محرمیت یا امنیت په اړه پوښتنې او راپورونه د وېب‌سایټ له رسمي ادرس او ملاتړ څانګې سره شریک کړئ. له جعلي پاڼو او مشکوکو لینکونو سره خپل پاسورډ او امنیتي معلومات مه شریکوئ.'],
@@ -9448,7 +9447,8 @@ body.dark .dx-policy-page .dx-policy-section,body.dark .dx-policy-page .dx-polic
  text.fa.sections=[
  ['ایجاد حساب و اطلاعات صحیح','کاربر باید اطلاعات واقعی و صحیح ارائه کند، از حساب و رمز عبور خود محافظت کند، از حساب یا هویت دیگران بدون اجازه استفاده نکند و از تقلب، پول‌شویی و معاملات غیرقانونی خودداری کند. ایجاد حساب به معنای پذیرش این شرایط است.'],
  ['حداقل سن','حداقل سن برای ایجاد حساب ۱۵ سال است. کاربر باید سن واقعی خود را اعلام کند. استفاده از خدمات تابع قوانین قابل اجرا در محل کاربر نیز می‌باشد؛ اگر قانون سن بالاتر یا رضایت سرپرست را لازم بداند، همان شرط رعایت می‌شود.'],
- ['نرخ‌ها و کارمزد معاملات','نرخ ثابت خرید و فروش ارز در بخش نرخ‌ها نمایش داده می‌شود و توسط ادمین تنظیم می‌گردد. برای هر نوع برداشت (Withdraw) کارمزد معادل ۰٫۰۱ دالر آمریکا دریافت می‌شود؛ برداشت از طریق Easylod از این کارمزد ثابت مستثنا است. کارمزد Swap تنها زمانی دریافت می‌شود که ادمین آن را فعال کرده باشد. کارمزدهای قابل اجرا پیش از تأیید نمایش داده می‌شوند و تغییرات مطابق اعلان رسمی اجرا می‌گردند.'],
+ ['ارزهای پشتیبانی‌شده، نرخ‌ها و کارمزدها','وب‌سایت از AFN و USDT پشتیبانی می‌کند. نرخ‌های خرید و فروش در بخش نرخ‌ها نمایش داده شده و توسط ادمین تنظیم می‌شوند. برداشت AFN بدون کارمزد است. کارمزد برداشت USDT برای برداشت‌های تا ۵۰ USDT برابر ۰٫۰۱ USDT و برای مبالغ بیش از ۵۰ USDT برابر ۰٫۰۲ USDT است؛ کارمزد از مبلغ درخواستی کسر می‌شود، بنابراین کل مبلغ درخواستی از موجودی کاربر کم شده و مبلغ خالص به گیرنده می‌رسد. کارمزد Easylod تابع تنظیم جداگانه و فعال آن است. کارمزد Swap فقط در صورت فعال‌سازی توسط ادمین دریافت می‌شود. کارمزدهای قابل اجرا را پیش از تأیید بررسی کنید.'],
+ ['واریز و روش‌های پرداخت','واریز AFN از طریق HesabPay انجام می‌شود؛ کاربر باید شماره حساب HesabPay فرستنده، شناسه تراکنش (Transaction ID) و مبلغ را ثبت کند. مبلغ تا پیش از بررسی و تأیید مدیر به موجودی افزوده نمی‌شود. واریز USDT از سیستم موجود BEP20 استفاده می‌کند و باید فقط از همین شبکه ارسال شود. ATOMA PAY در حال حاضر فعال نیست و به‌عنوان خدمت آینده نمایش داده می‌شود.'],
  ['مسئولیت آدرس، ارز و شبکه','کاربر باید پیش از تأیید، آدرس دریافت‌کننده، ارز، شبکه و مقدار را بررسی کند. زیان ناشی از آدرس، ارز یا شبکه نادرست که توسط کاربر انتخاب شده باشد، مسئولیت کاربر است؛ مگر در مواردی که قانون قابل اجرا خلاف آن را مقرر کند.'],
  ['برگشت‌ناپذیری معاملات بلاک‌چین','معامله‌ای که در شبکه بلاک‌چین تأیید شده باشد قابل برگشت، لغو یا رد کردن نیست. کاربر باید همه جزئیات را پیش از تأیید بررسی کند. این اصل مربوط به معاملات تأییدشده بلاک‌چین است و نباید با معاملات داخلی یا تأییدنشده اشتباه شود.'],
  ['امنیت حساب و فعالیت مشکوک','کاربر باید رمز عبور و اطلاعات امنیتی خود را محفوظ نگه دارد و از لینک‌ها و صفحات مشکوک دوری کند. D Exchange در حدود قانون مسئول زیان ناشی از بی‌احتیاطی کاربر نیست. در صورت فعالیت مشکوک یا خطر امنیتی، سیستم می‌تواند حساب را موقتاً ببندد یا خدمات را محدود کند و درخواست بازبینی را بررسی نماید.'],
@@ -9461,7 +9461,8 @@ body.dark .dx-policy-page .dx-policy-section,body.dark .dx-policy-page .dx-polic
  text.en.sections=[
  ['Account creation and accurate information','Users must provide accurate information, protect their account and password, avoid unauthorized use of another person’s account or identity, and refrain from fraud, money laundering, and illegal transactions. Creating an account means accepting these terms.'],
  ['Minimum age','The minimum age to create an account is 15. Users must provide their true age. Use of the service is also subject to applicable local laws; where a higher age or guardian consent is required, that requirement applies.'],
- ['Rates and transaction fees','Fixed buy and sell rates are displayed in the Rates section and configured by the administrator. A fee equivalent to USD 0.01 applies to every type of withdrawal, except withdrawals through Easylod. A Swap fee is charged only when enabled by the administrator. Applicable fees are shown before confirmation; changes take effect according to an official announcement.'],
+ ['Supported currencies, rates and fees','The website supports AFN and USDT. Buy and sell rates are displayed in the Rates section and configured by the administrator. AFN withdrawals have no withdrawal fee. The USDT withdrawal fee is 0.01 USDT for withdrawals up to 50 USDT, and 0.02 USDT for requests above 50 USDT. The fee is deducted from the requested amount, so the full requested amount is debited and the recipient receives the net amount. Easylod fees follow its separate active configuration. A Swap fee is charged only when enabled by the administrator. Review applicable fees before confirming.'],
+ ['Deposits and payment methods','AFN deposits use HesabPay. Users must submit the sender’s HesabPay account number, the payment Transaction ID, and the amount. The balance is not credited until an administrator reviews and approves the request. USDT deposits use the existing BEP20 system and must be sent only on that network. ATOMA PAY is not currently operational and is displayed as a future service.'],
  ['Responsibility for address, currency, and network','Before confirming, users must check the recipient address, currency, network, and amount. Loss caused by a user-selected incorrect address, currency, or network is the user’s responsibility, subject to applicable law.'],
  ['Blockchain transactions are irreversible','A transaction confirmed on a blockchain cannot be reversed, cancelled, or rejected afterward. Users must review all details before confirmation. This applies to blockchain-confirmed transactions, not necessarily to internal or unconfirmed transactions.'],
  ['Account security and suspicious activity','Users must protect passwords and security details and avoid suspicious links or fake websites. To the extent permitted by law, D Exchange is not responsible for losses caused by user negligence. If suspicious activity or a security risk is detected, the system may temporarily close an account or restrict services and review an appeal.'],
@@ -9472,10 +9473,10 @@ body.dark .dx-policy-page .dx-policy-section,body.dark .dx-policy-page .dx-polic
  ['Changes to terms','Changes to terms, fees, or services will be announced through the official D Exchange address and take effect according to the announced date.']
  ];
  text.fa.privacySections=[
- ['اطلاعات مورد استفاده','اطلاعات لازم برای حساب و خدمات، سوابق معاملات، اطلاعات امنیتی و اطلاعاتی که کاربر از طریق پشتیبانی ارائه می‌کند، برای هدف مربوط استفاده می‌شود.'],['هدف استفاده از اطلاعات','اطلاعات برای مدیریت حساب، انجام و ثبت معاملات، امنیت، جلوگیری از تقلب، حل مشکلات و ارائه خدمات استفاده می‌شود.'],['عدم فروش و عدم شریک‌سازی اطلاعات شخصی','اصل D Exchange این است که اطلاعات شخصی کاربران برای تبلیغات یا منفعت مالی فروخته نشود و با شرکت‌ها یا اشخاص دیگر شریک ساخته نشود. اگر قانون قابل اجرا افشای اطلاعات را الزامی سازد، فقط در حد لازم قانونی اقدام می‌شود.'],['امنیت اطلاعات','D Exchange تدابیر تخنیکی و اداری مناسب را در نظر می‌گیرد. رمزهای عبور باید با روش قوی و امن هش شوند و سایر اطلاعات حساس مطابق نیاز و ساختار تخنیکی سیستم محافظت شوند. هیچ سیستم آنلاین امنیت مطلق را تضمین نمی‌کند.'],['محرمانگی سوابق معاملات و مالی','بیلانس و تاریخچه معاملات کاربر نباید برای سایر کاربران قابل مشاهده باشد. دسترسی ادمین فقط به اندازه لازم برای مدیریت حساب، امنیت، بررسی معاملات مشکوک و حل مشکلات است.'],['مدت نگهداری و حذف اطلاعات','اطلاعاتی که دیگر لازم نباشد، با رعایت قانون و نیازهای تخنیکی حذف می‌شود. سوابق مالی لازم برای اهداف قانونی، حسابداری و امنیتی ممکن است برای مدت لازم نگهداری شود. درخواست حذف حساب باید با دلیل روشن به ادمین ارائه شود.'],['درخواست قانونی','اگر قانون یا درخواست معتبر یک مرجع دارای صلاحیت، ارائه اطلاعات را الزامی سازد، D Exchange موضوع را در حدود الزام قانونی بررسی می‌کند.'],['ارتباط رسمی و لینک‌های جعلی','برای پرسش‌ها و گزارش‌های امنیتی از آدرس رسمی وب‌سایت و بخش پشتیبانی استفاده کنید. رمز عبور و اطلاعات امنیتی را در صفحات یا لینک‌های مشکوک وارد نکنید.'],['تغییر سیاست محرمیت','تغییرات سیاست حفظ حریم خصوصی از طریق آدرس رسمی اعلام می‌شود و نسخه تازه مطابق تاریخ اعلام‌شده اجرا می‌گردد.']
+ ['اطلاعات مورد استفاده','اطلاعات لازم برای حساب و خدمات، سوابق معاملات، اطلاعات امنیتی و اطلاعاتی که کاربر از طریق پشتیبانی ارائه می‌کند، برای هدف مربوط استفاده می‌شود.'],['هدف استفاده از اطلاعات','اطلاعات برای مدیریت حساب، انجام و ثبت معاملات، امنیت، جلوگیری از تقلب، حل مشکلات و ارائه خدمات استفاده می‌شود.'],['عدم فروش اطلاعات و پردازش محدود توسط ارائه‌دهندگان خدمات','اطلاعات شخصی کاربران برای تبلیغات یا منفعت مالی فروخته نمی‌شود. برای راه‌اندازی وب‌سایت ممکن است اطلاعات محدود و ضروری توسط ارائه‌دهندگان مرتبطِ میزبانی، پرداخت، بلاک‌چین و خدمات تخنیکی، فقط به اندازه لازم برای ارائه خدمات پردازش یا شریک ساخته شود. این پردازش به معنای فروش اطلاعات برای تبلیغات نیست. در صورت الزام قانونی، اطلاعات فقط در حد لازم قانونی ارائه می‌شود.'],['امنیت اطلاعات','D Exchange مطابق ساختار تخنیکی و نیازهای خود تدابیر حفاظتی را به‌کار می‌گیرد. جزئیات تخنیکی مشخص درباره حفاظت از اطلاعات در این سند تضمین نمی‌شود و هیچ سیستم آنلاین امنیت مطلق را تضمین نمی‌کند.'],['سوابق معاملات و دسترسی ادمین','سوابق حساب و معاملات برای مدیریت حساب، پردازش و ثبت معاملات، امنیت، بررسی فعالیت‌های مشکوک و حل مشکلات نگهداری و استفاده می‌شوند. ادمین می‌تواند برای انجام وظایف و نیازهای عملیاتی ضروری به این سوابق دسترسی داشته باشد؛ این دسترسی باید به اندازه نیاز محدود باشد.'],['مدت نگهداری و حذف اطلاعات','اطلاعاتی که دیگر لازم نباشد، با رعایت قانون و نیازهای تخنیکی حذف می‌شود. سوابق مالی لازم برای اهداف قانونی، حسابداری و امنیتی ممکن است برای مدت لازم نگهداری شود. درخواست حذف حساب باید با دلیل روشن به ادمین ارائه شود.'],['درخواست قانونی','اگر قانون یا درخواست معتبر یک مرجع دارای صلاحیت، ارائه اطلاعات را الزامی سازد، D Exchange موضوع را در حدود الزام قانونی بررسی می‌کند.'],['ارتباط رسمی و لینک‌های جعلی','برای پرسش‌ها و گزارش‌های امنیتی از آدرس رسمی وب‌سایت و بخش پشتیبانی استفاده کنید. رمز عبور و اطلاعات امنیتی را در صفحات یا لینک‌های مشکوک وارد نکنید.'],['تغییر سیاست محرمیت','تغییرات سیاست حفظ حریم خصوصی از طریق آدرس رسمی اعلام می‌شود و نسخه تازه مطابق تاریخ اعلام‌شده اجرا می‌گردد.']
  ];
  text.en.privacySections=[
- ['Information used','Information needed for accounts and services, transaction records, security-related information, and details provided by users to Support may be used for the relevant purpose.'],['Why information is used','Information is used for account management, processing and recording transactions, security, fraud prevention, troubleshooting, and service delivery.'],['No sale or sharing of personal information','D Exchange’s policy is not to sell users’ personal information for advertising or financial gain, or share it with other companies or individuals. If applicable law requires disclosure, action will be limited to the legally required extent.'],['Information security','D Exchange takes appropriate technical and administrative safeguards. Passwords should be stored using strong, secure hashing; other sensitive information should be protected according to system needs and technical design. No online system can guarantee absolute security.'],['Privacy of transaction and financial history','A user’s balance and transaction history should not be visible to other users. Administrator access is limited to what is needed for account administration, security, investigating suspicious transactions, and troubleshooting.'],['Retention and deletion','Personal information that is no longer needed may be deleted subject to applicable law and technical requirements. Necessary financial records may be retained for legal, accounting, and security purposes for the required period. Account deletion requests must be submitted to the administrator with a clear reason.'],['Legal requests','If applicable law or a valid request from a legally authorized authority requires disclosure, D Exchange will assess the request within the legally required scope.'],['Official contact and fake links','Use the official website and Support for privacy or security reports. Do not enter passwords or security information on suspicious pages or links.'],['Changes to the privacy policy','Privacy policy updates will be announced through the official D Exchange address and take effect on the announced date.']
+ ['Information used','Information needed for accounts and services, transaction records, security-related information, and details provided by users to Support may be used for the relevant purpose.'],['Why information is used','Information is used for account management, processing and recording transactions, security, fraud prevention, troubleshooting, and service delivery.'],['No sale of personal information; limited service-provider processing','Users’ personal information is not sold for advertising or financial gain. To operate the website, limited information may be processed or shared with relevant hosting, payment, blockchain, and technical service providers only as needed to deliver the service. This necessary processing is not a sale of information for advertising. Where disclosure is legally required, it will be limited to the legally required scope.'],['Information security','D Exchange uses safeguards appropriate to its technical design and operational needs. This policy does not make specific claims about particular encryption or password-storage methods. No online system can guarantee absolute security.'],['Transaction records and administrator access','Account and transaction records are retained and used for account administration, processing and recording transactions, security, investigating suspicious activity, and troubleshooting. Administrators may access these records as needed for their duties and necessary operational purposes; access should be limited to that need.'],['Retention and deletion','Personal information that is no longer needed may be deleted subject to applicable law and technical requirements. Necessary financial records may be retained for legal, accounting, and security purposes for the required period. Account deletion requests must be submitted to the administrator with a clear reason.'],['Legal requests','If applicable law or a valid request from a legally authorized authority requires disclosure, D Exchange will assess the request within the legally required scope.'],['Official contact and fake links','Use the official website and Support for privacy or security reports. Do not enter passwords or security information on suspicious pages or links.'],['Changes to the privacy policy','Privacy policy updates will be announced through the official D Exchange address and take effect on the announced date.']
  ];
  // Complete privacy policy translation for all languages.
  text.ps.privacyTitle='د محرمیت تګلاره'; text.fa.privacyTitle='سیاست حفظ حریم خصوصی'; text.en.privacyTitle='Privacy Policy';
@@ -10231,7 +10232,7 @@ if(typeof origCommunity==='function'){
   const escA=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   const txStatus=t=>String(t&&t.status||'pending').toLowerCase();
   const txKey=t=>String(t&&(t.txId||t.tx_id||t.id)||'');
-  const dxIsManualAfnTx=t=>{const m=(t&&(t.meta||t.metadata))||{};return String(t&&t.type||'').toLowerCase()==='deposit'&&String(t&&t.currency||'').toUpperCase()==='AFN'&&m.manual_review===true&&!!m.receipt_path};
+  const dxIsManualAfnTx=t=>{const m=(t&&(t.meta||t.metadata))||{};return String(t&&t.type||'').toLowerCase()==='deposit'&&String(t&&t.currency||'').toUpperCase()==='AFN'&&m.manual_review===true&&!!(m.provider_transaction_id||m.receipt_path)};
 
   window.adminTransactions=function(){
     if(!Array.isArray(state.users))return;
@@ -10520,8 +10521,8 @@ if(typeof origCommunity==='function'){
       <div class="dx-afn-balance"><span>${text.balance}</span><b>${balance.toLocaleString(undefined,{maximumFractionDigits:2})} AFN</b></div>
       <div class="panel" style="margin:10px 0;padding:14px;text-align:center">
         <div class="muted" style="margin-bottom:6px">${text.number}</div>
-        <div style="font-size:25px;font-weight:800;letter-spacing:1px">0771014470</div>
-        <button class="outline" type="button" style="margin-top:8px" onclick="navigator.clipboard?.writeText('0771014470');toast('Copied')">${lang==='en'?'Copy number':lang==='fa'?'کاپی شماره':'شمېره کاپي کړئ'}</button>
+        <div style="font-size:25px;font-weight:800;letter-spacing:1px">132641191984</div>
+        <button class="outline" type="button" style="margin-top:8px" onclick="navigator.clipboard?.writeText('132641191984');toast('Copied')">${lang==='en'?'Copy number':lang==='fa'?'کاپی شماره':'شمېره کاپي کړئ'}</button>
       </div>
       <div class="notice">${text.instruction}<br><b>${text.min}</b></div>
       <div class="field"><label>${text.amount}</label><input id="depAmt" type="number" min="10" step="0.01" inputmode="decimal" placeholder="10.00"></div>
@@ -10651,7 +10652,7 @@ if(typeof origCommunity==='function'){
     (Array.isArray(state?.users)?state.users:[]).forEach(user=>{
       (Array.isArray(user.tx)?user.tx:[]).forEach(tx=>{
         const meta=tx.meta||tx.metadata||{};
-        if(String(tx.type||'').toLowerCase()==='deposit'&&String(tx.currency||'').toUpperCase()==='AFN'&&meta.manual_review===true&&meta.receipt_path)out.push({user,tx,meta});
+        if(String(tx.type||'').toLowerCase()==='deposit'&&String(tx.currency||'').toUpperCase()==='AFN'&&meta.manual_review===true&&(meta.provider_transaction_id||meta.receipt_path))out.push({user,tx,meta});
       });
     });
     return out;
@@ -10784,21 +10785,26 @@ if(typeof origCommunity==='function'){
       const hasReq=Number.isFinite(requested);
       const finalAmt=Number(meta.approved_amount??tx.out??tx.amount??0);
       let receiptUrl='',receiptFailed=false;
-      try{
-        const cached=dxHpReceiptCache.get(meta.receipt_path);
-        if(cached&&cached.exp>Date.now())receiptUrl=cached.url;
-        else{
-          const r=await supabaseClient.storage.from('afn-deposit-receipts').createSignedUrl(meta.receipt_path,600);
-          if(r.error||!r.data?.signedUrl){receiptFailed=true;dxHpReceiptCache.delete(meta.receipt_path);}
-          else{receiptUrl=r.data.signedUrl;dxHpReceiptCache.set(meta.receipt_path,{url:receiptUrl,exp:Date.now()+DX_HP_RECEIPT_TTL_MS-DX_HP_RECEIPT_SKEW_MS});}
-        }
-      }catch(e){console.warn('HesabPay receipt preview failed',e);receiptFailed=true}
+      const providerTransactionId=String(meta.provider_transaction_id||tx.providerTxId||tx.provider_tx_id||'').trim();
+      if(!providerTransactionId&&meta.receipt_path){
+        try{
+          const cached=dxHpReceiptCache.get(meta.receipt_path);
+          if(cached&&cached.exp>Date.now())receiptUrl=cached.url;
+          else{
+            const r=await supabaseClient.storage.from('afn-deposit-receipts').createSignedUrl(meta.receipt_path,600);
+            if(r.error||!r.data?.signedUrl){receiptFailed=true;dxHpReceiptCache.delete(meta.receipt_path);}
+            else{receiptUrl=r.data.signedUrl;dxHpReceiptCache.set(meta.receipt_path,{url:receiptUrl,exp:Date.now()+DX_HP_RECEIPT_TTL_MS-DX_HP_RECEIPT_SKEW_MS});}
+          }
+        }catch(e){console.warn('HesabPay receipt preview failed',e);receiptFailed=true}
+      }
       if(token!==dxHpRenderToken)return;
       const bn=kind==='approved'?{ic:'✔',t:T.bnApproved,s:T.bnApprovedSub+' ('+dxHpFmt(finalAmt)+')'}:kind==='rejected'?{ic:'✖',t:T.bnRejected,s:T.bnRejectedSub}:{ic:'⏳',t:T.bnPending,s:T.bnPendingSub};
       const ltr=v=>`<b class="dxhp-val-ltr">${escH(v)}</b>`;
-      const receiptHtml=receiptFailed
-        ?`<div class="dxhp-err">${escH(T.receiptErr)}</div>`
-        :`<button type="button" class="dxhp-receipt" id="dxhp-receipt-btn" aria-label="${escH(T.tapZoom)}"><img id="dxhp-receipt-img" alt="AFN deposit receipt" src="${escH(receiptUrl)}"></button><small class="dxhp-hint" id="dxhp-receipt-hint">${escH(T.tapZoom)}</small>`;
+      const receiptHtml=providerTransactionId
+        ?`<div class="dxhp-card"><h4>HesabPay Transaction ID</h4><b class="dxhp-val-ltr" style="overflow-wrap:anywhere">${escH(providerTransactionId)}</b></div>`
+        :receiptFailed
+          ?`<div class="dxhp-err">${escH(T.receiptErr)}</div>`
+          :`<button type="button" class="dxhp-receipt" id="dxhp-receipt-btn" aria-label="${escH(T.tapZoom)}"><img id="dxhp-receipt-img" alt="AFN deposit receipt" src="${escH(receiptUrl)}"></button><small class="dxhp-hint" id="dxhp-receipt-hint">${escH(T.tapZoom)}</small>`;
       const decisionHtml=kind==='pending'
         ?`<div class="dxhp-card"><h4>⚖️ ${escH(T.decision)}</h4>
           <div class="dxhp-grid" style="margin-bottom:12px"><div class="dxhp-amt-req"><small>${escH(T.requested)}</small><b class="dxhp-val-ltr">${hasReq?escH(dxHpFmt(requested)):'—'}</b></div><div class="dxhp-amt-act"><small>${escH(T.actual)}</small><b class="dxhp-val-ltr" id="dxhp-actual-live">${hasReq?escH(dxHpFmt(requested)):'—'}</b></div></div>
@@ -10823,10 +10829,10 @@ if(typeof origCommunity==='function'){
           <div class="dxhp-amt-req"><small>${escH(T.requested)}</small><b class="dxhp-val-ltr">${hasReq?escH(dxHpFmt(requested)):'—'}</b></div>
           <div class="dxhp-amt-act"><small>${escH(T.actual)}</small><b class="dxhp-val-ltr">${kind==='approved'?escH(dxHpFmt(finalAmt)):kind==='rejected'?'0 AFN':escH(T.awaiting)}</b></div>
           <div><small>${escH(T.sender)}</small>${ltr(meta.sender_account_number||tx.from||'—')}</div>
-          <div><small>${escH(T.recipient)}</small>${ltr(meta.recipient_number||'0771014470')}</div>
+          <div><small>${escH(T.recipient)}</small>${ltr(meta.recipient_number||'132641191984')}</div>
           <div><small>${escH(T.submitted)}</small>${ltr(dxHpDate(tx.time))}</div>
           <div><small>${escH(T.stLabel)}</small>${dxHpBadge(kind,T)}</div></div></div>
-        <div class="dxhp-card"><h4>🧾 ${escH(T.receipt)}</h4>${receiptHtml}</div>
+        <div class="dxhp-card"><h4>🧾 ${providerTransactionId?'HesabPay Transaction ID':escH(T.receipt)}</h4>${receiptHtml}</div>
         ${decisionHtml}
         <button class="outline" type="button" id="dxhp-close" style="width:100%;min-height:44px">${escH(T.close)}</button></div>`;
       showModal(html);
@@ -10859,7 +10865,7 @@ if(typeof origCommunity==='function'){
       if(filter.status==='pending'&&k!=='pending')return false;
       if(filter.status==='approved'&&k!=='approved')return false;
       if(filter.status==='rejected'&&k!=='rejected')return false;
-      const hay=[user.first,user.last,user.email,user.phone,user.id,meta.sender_account_number,tx.txId,tx.tx_id].join(' ').toLowerCase();
+      const hay=[user.first,user.last,user.email,user.phone,user.id,meta.sender_account_number,meta.provider_transaction_id,tx.providerTxId,tx.provider_tx_id,tx.txId,tx.tx_id].join(' ').toLowerCase();
       return !query||hay.includes(query);
     }).sort((a,b)=>String(b.tx.time||'').localeCompare(String(a.tx.time||'')));
     const counts={total:records.length,pending:0,approved:0,rejected:0};
@@ -11818,3 +11824,312 @@ select#depCur.dx-cur-usdt,select#wdCur.dx-cur-usdt,select#swFrom.dx-cur-usdt,sel
 body.dark .dx-u2u-launch{background:linear-gradient(110deg,#1b2941,#203b43);color:#f3f6ff;border-color:#ffffff20}body.dark .dx-u2u-copy small,body.dark .dx-u2u-banner small{color:#c0cbdc}body.dark .dx-u2u-banner{background:linear-gradient(110deg,#26314a,#1d3b3b)}body.dark .dx-u2u-fee{background:#18392f;color:#e5fff1}body.dark .dx-u2u-fee strong{background:#22553f;color:#d9ffea}
 @media(max-width:430px){.dx-u2u-launch{padding:12px;gap:10px}.dx-u2u-launch .dx-u2u-icon{width:43px;height:43px;flex-basis:43px}.dx-u2u-copy b{font-size:15px}.dx-u2u-copy small{font-size:11px}.dx-u2u-panel,.dx-u2u-history{padding:13px!important}.dx-vcard-number-row b{font-size:15px;letter-spacing:.09em}.dx-virtual-card{padding:11px 12px}}
 </style>
+
+
+<script id="dx-afn-hesabpay-transaction-id-update">
+(function(){
+  'use strict';
+  const DX_AFN_HESABPAY_ACCOUNT='132641191984';
+  const priorRenderDepositMode=window.renderDepositMode;
+  const safe=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tx= (ps,fa,en)=>{const l=String((typeof state!=='undefined'&&state?.lang)||document.documentElement.lang||'ps').toLowerCase();return l==='en'?en:l==='fa'?fa:ps;};
+  const accountDisplay='132 641 191 984';
+  window.renderDepositMode=async function(){
+    const c=String(document.getElementById('depCur')?.value||'').toUpperCase();
+    const box=document.getElementById('depositMode');
+    if(!box)return;
+    if(c!=='AFN')return typeof priorRenderDepositMode==='function'?priorRenderDepositMode.apply(this,arguments):undefined;
+    const u=typeof current==='function'?current():null;
+    const bal=Number(u?.balances?.AFN||0);
+    const cfg=typeof dbCurrency==='function'?await dbCurrency('AFN').catch(()=>({min_deposit:10})):({min_deposit:10});
+    const min=Math.max(10,Number(cfg?.min_deposit||10));
+    box.innerHTML=`
+      <div class="dx-afn-compact" style="display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)">
+        <div class="dx-afn-balance"><span>${tx('ستاسې اوسنی AFN بیلانس','موجودی فعلی AFN شما','Your current AFN balance')}</span><b>${bal.toLocaleString(undefined,{maximumFractionDigits:8})} AFN</b></div>
+        <div class="dx-afn-recipient" style="display:grid;gap:7px;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--soft,rgba(128,128,128,.07))">
+          <span style="font-size:13px;color:var(--muted)">${tx('د HesabPay د ترلاسه کولو شمېره','شماره حساب دریافت‌کننده در حساب‌پی','HesabPay recipient account number')}</span>
+          <strong dir="ltr" style="display:block;text-align:center;font-size:clamp(23px,6vw,29px);font-weight:850;letter-spacing:.09em;font-variant-numeric:tabular-nums;white-space:nowrap">${accountDisplay}</strong>
+          <button id="dxAfnCopyAccount" type="button" class="outline" style="width:100%;min-height:42px">⧉ ${tx('شمېره کاپي کړئ','کاپی شماره','Copy number')}</button>
+        </div>
+        <div class="field"><label>${tx('د ډیپازېټ اندازه (لږ تر لږه','مقدار واریز (حداقل','Deposit amount (minimum')} ${min} AFN)</label><input id="depAmt" type="number" min="${min}" step="0.01" inputmode="decimal" placeholder="${min}.00"><small class="muted">${tx('لږ تر لږه ډیپازېټ','حداقل مبلغ واریز','Minimum deposit')}: ${min} AFN</small></div>
+        <div class="field"><label>${tx('ستاسې د HesabPay حساب شمېره','شماره حساب‌پی شما','Your HesabPay account number')}</label><input id="dxAfnSenderNumber" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="${tx('خپله د HesabPay شمېره ولیکئ','شماره حساب‌پی خود را وارد کنید','Enter your HesabPay account number')}"><small class="muted">${tx('هغه شمېره ولیکئ چې له هغې مو پیسې لېږلې دي.','شماره‌ای را وارد کنید که از آن پول فرستاده‌اید.','Enter the account number you sent the payment from.')}</small></div>
+        <div class="field"><label>${tx('د HesabPay د معاملې پېژندشمېره (Transaction ID)','شناسه تراکنش حساب‌پی (Transaction ID)','HesabPay Transaction ID')}</label><input id="dxAfnTransactionId" type="text" maxlength="160" autocomplete="off" inputmode="text" dir="ltr" placeholder="${tx('د معاملې پېژندشمېره ولیکئ','شناسه تراکنش را وارد کنید','Enter transaction ID')}"></div>
+        <div class="notice">${tx('لومړی پورته HesabPay شمېرې ته افغانۍ ولېږئ. وروسته د هماغې تادیې Transaction ID او اندازه دلته ولیکئ. د اډمین تر تایید مخکې به ستاسې بیلانس نه زیاتېږي.','ابتدا مبلغ را به شماره حساب‌پی بالا انتقال دهید. سپس شناسه تراکنش و مقدار همان پرداخت را اینجا وارد کنید. موجودی شما پیش از تأیید مدیر افزایش نمی‌یابد.','First send AFN to the HesabPay number above. Then enter that payment’s Transaction ID and amount here. Your balance will not be credited until an admin approves it.')}</div>
+        <div class="dx-afn-actions"><button class="primary gold" type="button" onclick="dxDepositAFN()">💳 ${tx('د ډیپازېټ غوښتنه ثبت کړئ','ثبت درخواست واریز','Submit deposit request')}</button><button class="outline" type="button" onclick="openView('transactions')" title="${tx('د معاملاتو تاریخچه','تاریخچه تراکنش‌ها','Transaction history')}">🧾</button></div>
+      </div>`;
+    box.querySelector('#dxAfnCopyAccount')?.addEventListener('click',()=>{
+      if(navigator.clipboard?.writeText)navigator.clipboard.writeText(DX_AFN_HESABPAY_ACCOUNT).then(()=>toast(tx('شمېره کاپي شوه','شماره کاپی شد','Number copied'))).catch(()=>toast(tx('کاپي ونه شوه؛ شمېره په لاس کاپي کړئ','کاپی نشد؛ شماره را دستی کاپی کنید','Could not copy; please copy the number manually')));
+      else {const tmp=document.createElement('textarea');tmp.value=DX_AFN_HESABPAY_ACCOUNT;tmp.style.position='fixed';tmp.style.opacity='0';document.body.appendChild(tmp);tmp.select();try{document.execCommand('copy');toast(tx('شمېره کاپي شوه','شماره کاپی شد','Number copied'));}catch(_){toast(tx('کاپي ونه شوه','کاپی نشد','Could not copy'));}tmp.remove();}
+    });
+  };
+  window.dxDepositAFN=async function(){
+    const u=typeof current==='function'?current():null;
+    const amount=Number(document.getElementById('depAmt')?.value||0);
+    const senderNumber=String(document.getElementById('dxAfnSenderNumber')?.value||'').trim();
+    const providerTx=String(document.getElementById('dxAfnTransactionId')?.value||'').trim();
+    if(!u?.id)return toast(tx('مهرباني وکړئ بېرته خپل حساب ته ننوځئ.','لطفاً دوباره وارد حساب خود شوید.','Please log in again.'));
+    if(!Number.isFinite(amount)||amount<10||Math.round(amount*100)!==amount*100)return toast(tx('لږ تر لږه اندازه 10 AFN ده؛ اندازه تر دوو اعشاریو پورې ولیکئ.','حداقل مبلغ 10 AFN است؛ مقدار را تا دو رقم اعشار وارد کنید.','Minimum amount is 10 AFN; enter up to two decimal places.'));
+    const normalizedSender=senderNumber.replace(/[\\s-]/g,'');
+    if(!/^\\+?[0-9]{8,15}$/.test(normalizedSender))return toast(tx('مهرباني وکړئ خپله د HesabPay حساب شمېره په سمه توګه ولیکئ.','لطفاً شماره حساب‌پی خود را به‌درستی وارد کنید.','Please enter a valid HesabPay account number.'));
+    if(!providerTx||providerTx.length<4||providerTx.length>160||!/^[A-Za-z0-9._:/-]+$/.test(providerTx))return toast(tx('مهرباني وکړئ د HesabPay سم Transaction ID ولیکئ.','لطفاً شناسه تراکنش معتبر حساب‌پی را وارد کنید.','Please enter a valid HesabPay Transaction ID.'));
+    if(typeof dbReady!=='function'||!dbReady()||!window.supabaseClient?.rpc)return toast(tx('له خوندي Supabase سره اړیکه نشته.','اتصال امن به Supabase برقرار نیست.','Secure Supabase connection is required.'));
+    const btn=document.querySelector('#depositMode .dx-afn-actions button.primary');
+    if(btn&&typeof busyButton==='function'&&!busyButton(btn,true,tx('لېږل کېږي...','در حال ارسال...','Submitting...')))return;
+    const idem=(window.crypto?.randomUUID?window.crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2));
+    try{
+      const result=await supabaseClient.rpc('dx_submit_afn_deposit_txid',{p_amount:amount,p_transaction_id:providerTx,p_idempotency_key:idem,p_sender_number:normalizedSender});
+      if(result.error)throw result.error;
+      const created=Array.isArray(result.data)?(result.data[0]||{}):(result.data||{});
+      const txId=String(created.tx_id||'').trim();
+      if(!txId)throw new Error('Deposit request was not created');
+      u.tx=Array.isArray(u.tx)?u.tx:[];
+      u.tx.unshift({id:txId,txId,type:'Deposit',amount,currency:'AFN',from:'HesabPay sender: '+normalizedSender+' | Transaction ID: '+providerTx,to:DX_AFN_HESABPAY_ACCOUNT,status:'pending',approvalMode:'manual',providerTxId:providerTx,time:new Date().toISOString(),fee:0,balanceBefore:Number(u.balances?.AFN||0),balanceAfter:Number(u.balances?.AFN||0),meta:{manual_review:true,provider:'hesabpay',provider_transaction_id:providerTx,sender_account_number:normalizedSender,recipient_number:DX_AFN_HESABPAY_ACCOUNT}});
+      save();
+      toast(tx('د ډیپازېټ غوښتنه ثبت شوه؛ د اډمین تایید ته انتظار وکړئ.','درخواست واریز ثبت شد؛ منتظر تأیید مدیر باشید.','Deposit request submitted; awaiting admin approval.'))
+      openView('depositHistory');
+    }catch(e){console.error('[D Exchange] AFN HesabPay TXID deposit:',e);toast(e?.message||tx('د ډیپازېټ غوښتنه ثبت نه شوه.','درخواست واریز ثبت نشد.','Deposit request could not be submitted.'))}
+    finally{if(btn&&typeof busyButton==='function')busyButton(btn,false)}
+  };
+})();
+</script>
+
+
+<!-- DX_USDT_DEPOSIT_LANGUAGE_FIX_V2: USDT-only localized guide; preserves address, QR and deposit backend. -->
+<style id="dx-usdt-deposit-language-fix-v2">
+/* Remove legacy English-only CSS pseudo instructions; translated real text is rendered below. */
+#view:has(#depCur option:checked[value="USDT"]) #depositMode::before,
+#view:has(#depCur option:checked[value="USDT"]) #depositMode .field:first-of-type::after,
+#view:has(#depCur option:checked[value="USDT"]) #depositMode .notice::after{content:none!important;display:none!important}
+</style>
+<script id="dx-usdt-deposit-language-fix-v2">
+(function(){
+  'use strict';
+  const previous=window.renderDepositMode;
+  const escU=s=>typeof esc==='function'?esc(String(s??'')):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const L=(ps,fa,en)=>{const l=String(state?.lang||'ps').toLowerCase();return l==='en'?en:l==='fa'?fa:ps};
+  window.renderDepositMode=async function(){
+    const currency=String(document.getElementById('depCur')?.value||'').toUpperCase();
+    const result=typeof previous==='function'?await previous.apply(this,arguments):undefined;
+    if(currency!=='USDT')return result;
+    const box=document.getElementById('depositMode');if(!box)return result;
+    const guide=document.createElement('section');
+    guide.id='dxUsdtLocalizedGuide';
+    guide.style.cssText='display:grid;gap:8px;margin:12px 0;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft,rgba(128,128,128,.07));line-height:1.65';
+    guide.innerHTML=`
+      <b>${L('د USDT ډیپازېټ لارښود','راهنمای واریز USDT','USDT deposit guide')}</b>
+      <div>${L('۱. یوازې د BEP20 (BSC) شبکه وټاکئ.','۱. فقط شبکه BEP20 (BSC) را انتخاب کنید.','1. Select the BEP20 (BSC) network only.')}</div>
+      <div>${L('۲. د پورته ښودل شوې پتې یا QR کوډ له لارې USDT ولېږئ.','۲. USDT را از طریق آدرس یا کد QR بالا ارسال کنید.','2. Send USDT to the address above or scan its QR code.')}</div>
+      <div>${L('۳. د معاملې له تایید وروسته خپل بیلانس وګورئ.','۳. پس از تأیید تراکنش، موجودی خود را بررسی کنید.','3. Check your balance after the transaction is confirmed.')}</div>
+      <div style="font-weight:800;color:var(--danger,#b45309)">⚠️ ${L('یوازې USDT د BEP20 شبکې له لارې دې پتې ته ولېږئ. د بلې شبکې کارول د پیسو د ضایع کېدو لامل کېدای شي.','فقط USDT را از طریق شبکه BEP20 به این آدرس ارسال کنید. استفاده از شبکه دیگر ممکن است باعث از دست رفتن دارایی شود.','Send USDT to this address on BEP20 only. Using another network may result in loss of funds.')}</div>
+      <small>${L('لږ تر لږه ډیپازېټ: ۱ USDT · اټکلي پروسس: شاوخوا ۲ دقیقې','حداقل واریز: ۱ USDT · زمان تقریبی پردازش: حدود ۲ دقیقه','Minimum deposit: 1 USDT · Estimated processing: about 2 minutes')}</small>`;
+    box.querySelector('#dxUsdtLocalizedGuide')?.remove();
+    box.appendChild(guide);
+    return result;
+  };
+  document.addEventListener('change',e=>{if(e.target?.id==='depCur'&&String(e.target.value).toUpperCase()==='USDT')setTimeout(()=>window.renderDepositMode?.(),0)});
+})();
+</script>
+
+
+<!-- DX AFN payment-method selector: UI-only; existing HesabPay deposit/withdraw flows remain unchanged. -->
+<style id="dx-afn-atoma-coming-soon-css">
+.dx-afn-provider-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 13px}
+.dx-afn-provider-option{position:relative;display:grid;gap:5px;align-content:center;min-height:78px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--text);text-align:center;font-weight:800;cursor:pointer}
+.dx-afn-provider-option[aria-pressed="true"]{border:2px solid var(--gold,#c89b3c);background:var(--soft,rgba(200,155,60,.1))}
+.dx-afn-provider-option:disabled{cursor:not-allowed;opacity:.82}
+.dx-afn-provider-option small{font-size:11px;font-weight:700;color:var(--muted)}
+.dx-afn-coming-panel{display:grid;place-items:center;gap:8px;min-height:175px;margin:8px 0 12px;padding:22px 14px;border:1px dashed var(--gold,#c89b3c);border-radius:16px;background:var(--soft,rgba(200,155,60,.08));text-align:center}
+.dx-afn-coming-panel strong{font-size:clamp(25px,7vw,36px);line-height:1.1;letter-spacing:.06em;color:var(--gold,#c89b3c);font-weight:950}
+.dx-afn-coming-panel span{font-size:14px;font-weight:700;line-height:1.7}
+</style>
+<script id="dx-afn-atoma-coming-soon-v1">
+(function(){
+  'use strict';
+  if(window.__dxAfnAtomaComingSoonV1)return;
+  window.__dxAfnAtomaComingSoonV1=true;
+  const L=(ps,fa,en)=>{const l=String((typeof state!=='undefined'&&state?.lang)||'ps').toLowerCase();return l==='en'?en:(l==='fa'||l==='dr')?fa:ps};
+  const picker=(kind,selected)=>`
+    <div class="dx-afn-provider-picker" role="group" aria-label="${L('د ډیپازېټ طریقه','روش واریز','Deposit method')}">
+      <button type="button" class="dx-afn-provider-option" data-dx-afn-provider="hesabpay" aria-pressed="${selected==='hesabpay'}">
+        <span>HesabPay</span><small>${L('فعال خدمت','خدمت فعال','Available')}</small>
+      </button>
+      <button type="button" class="dx-afn-provider-option" data-dx-afn-provider="atoma" aria-pressed="${selected==='atoma'}">
+        <span>ATOMA PAY</span><small>${L('ډېر ژر','به‌زودی','Coming soon')}</small>
+      </button>
+    </div>`;
+  const coming=()=>`<div class="dx-afn-coming-panel"><strong>COMING SOON</strong><span>${L('د ATOMA PAY ډیپازېټ شمېره به ډېر ژر اضافه شي.','شماره واریز ATOMA PAY به‌زودی اضافه می‌شود.','The ATOMA PAY deposit number will be added very soon.')}</span></div>`;
+  let depositProvider='hesabpay',withdrawProvider='hesabpay';
+  const oldDeposit=window.renderDepositMode;
+  window.renderDepositMode=async function(){
+    const c=String(document.getElementById('depCur')?.value||'').toUpperCase();
+    const out=await (typeof oldDeposit==='function'?oldDeposit.apply(this,arguments):undefined);
+    if(c!=='AFN')return out;
+    const box=document.getElementById('depositMode');if(!box)return out;
+    const oldPicker=box.querySelector('.dx-afn-provider-picker');oldPicker?.remove();
+    const form=[...box.children].find(el=>el.classList?.contains('dx-afn-compact'));
+    if(!form)return out;
+    if(depositProvider==='atoma'){form.hidden=true;form.style.display='none';}
+    else {form.hidden=false;form.style.display='grid';}
+    const wrap=document.createElement('div');
+    wrap.innerHTML=picker('deposit',depositProvider)+(depositProvider==='atoma'?coming():'');
+    box.insertBefore(wrap,box.firstChild);
+    wrap.querySelectorAll('[data-dx-afn-provider]').forEach(btn=>btn.addEventListener('click',()=>{
+      depositProvider=btn.dataset.dxAfnProvider;
+      window.renderDepositMode();
+    }));
+    return out;
+  };
+  const oldWithdraw=window.renderWithdrawMode;
+  window.renderWithdrawMode=async function(){
+    const c=String(document.getElementById('wdCur')?.value||'').toUpperCase();
+    const out=await (typeof oldWithdraw==='function'?oldWithdraw.apply(this,arguments):undefined);
+    if(c!=='AFN')return out;
+    const box=document.getElementById('withdrawMode');if(!box)return out;
+    box.querySelector('.dx-afn-provider-picker')?.remove();
+    const form=box.querySelector('.field')?.parentElement;
+    if(withdrawProvider==='atoma'){
+      [...box.children].forEach(el=>{if(!el.classList?.contains('dx-afn-provider-picker'))el.hidden=true;});
+    }else{
+      [...box.children].forEach(el=>{el.hidden=false;});
+    }
+    const wrap=document.createElement('div');
+    wrap.innerHTML=picker('withdraw',withdrawProvider)+(withdrawProvider==='atoma'?`<div class="dx-afn-coming-panel"><strong>COMING SOON</strong><span>${L('د ATOMA PAY د ویډرا خدمت به ډېر ژر فعال شي.','خدمات برداشت ATOMA PAY به‌زودی فعال می‌شود.','ATOMA PAY withdrawals will be available very soon.')}</span></div>`:'');
+    box.insertBefore(wrap,box.firstChild);
+    wrap.querySelectorAll('[data-dx-afn-provider]').forEach(btn=>btn.addEventListener('click',()=>{
+      withdrawProvider=btn.dataset.dxAfnProvider;
+      window.renderWithdrawMode();
+    }));
+    return out;
+  };
+  document.addEventListener('change',e=>{
+    if(e.target?.id==='depCur'){depositProvider='hesabpay';}
+    if(e.target?.id==='wdCur'){withdrawProvider='hesabpay';}
+  });
+})();
+</script>
+
+<style id="dx-afn-deposit-hide-balance-only">
+#depositMode .dx-afn-compact .dx-afn-balance{display:none!important}
+</style>
+<style id="dx-max-button-style-v1">
+.dx-max-row{display:flex;justify-content:flex-end;margin:5px 0 2px}
+.dx-max-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:5px 13px;border:1px solid rgba(194,155,69,.55);border-radius:999px;background:linear-gradient(135deg,rgba(212,174,91,.18),rgba(255,255,255,.92));color:var(--text,#172554);font-size:12px;font-weight:900;box-shadow:0 3px 9px rgba(130,100,35,.10);cursor:pointer}
+.dx-max-btn:active{transform:scale(.97)}
+.dx-max-btn .dx-max-icon{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#d7b45f,#a77b25);color:white;font-size:12px;line-height:1}
+</style>
+<script id="dx-withdraw-swap-max-button-v1">
+(function(){
+ 'use strict';
+ if(window.__dxWithdrawSwapMaxV1)return;
+ window.__dxWithdrawSwapMaxV1=true;
+ const lang=()=>String((typeof state!=='undefined'&&state?.lang)||'ps').toLowerCase();
+ const word=()=>{const l=lang();return l==='en'?'MAX':(l==='fa'||l==='dr')?'حد اکثر':'اعظمي'};
+ function getBalance(currency){
+   try{
+     const u=typeof current==='function'?current():null;
+     if(!u)return 0;
+     if(typeof v20EnsureBalances==='function')v20EnsureBalances(u);
+     const n=Number(u.balances?.[currency]??u.balance?.[currency]??0);
+     return Number.isFinite(n)&&n>0?n:0;
+   }catch(_){return 0}
+ }
+ // Preserve the existing Withdraw MAX implementation exactly.
+ function addMax(inputId,currencyGetter,refresh){
+   const input=document.getElementById(inputId);
+   if(!input||input.dataset.dxMaxReady==='1')return;
+   input.dataset.dxMaxReady='1';
+   const row=document.createElement('div');row.className='dx-max-row';
+   const btn=document.createElement('button');btn.type='button';btn.className='dx-max-btn';
+   btn.innerHTML='<span class="dx-max-icon">↗</span><span>'+word()+'</span>';
+   btn.setAttribute('aria-label',word());
+   btn.addEventListener('click',()=>{
+     const currency=currencyGetter();
+     const amount=getBalance(currency);
+     if(amount<=0){
+       if(typeof toast==='function')toast(lang()==='en'?'No available balance':(lang()==='fa'||lang()==='dr')?'موجودی قابل استفاده نیست':'د کارولو وړ بیلانس نشته');
+       return;
+     }
+     input.value=String(amount);
+     input.dispatchEvent(new Event('input',{bubbles:true}));
+     input.dispatchEvent(new Event('change',{bubbles:true}));
+     if(typeof refresh==='function')refresh();
+   });
+   row.appendChild(btn);
+   input.insertAdjacentElement('afterend',row);
+ }
+ // Swap gets its own idempotent installer so re-renders cannot strand a stale flag.
+ function addSwapMax(){
+   const inputId='swAmt',input=document.getElementById(inputId);
+   if(!input)return;
+   let row=input.nextElementSibling;
+   if(!row||!row.classList.contains('dx-max-row')){
+     const stale=document.querySelector('.dx-max-row[data-dx-max-for="swAmt"]');
+     if(stale){row=stale;input.insertAdjacentElement('afterend',row);}
+     else{
+       row=document.createElement('div');
+       row.className='dx-max-row';
+       row.dataset.dxMaxFor=inputId;
+       input.insertAdjacentElement('afterend',row);
+     }
+   }
+   row.dataset.dxMaxFor=inputId;
+   let btn=row.querySelector('.dx-max-btn');
+   if(!btn){
+     btn=document.createElement('button');
+     btn.type='button';
+     btn.className='dx-max-btn';
+     row.appendChild(btn);
+   }
+   btn.onclick=()=>{
+     const target=document.getElementById(inputId);
+     const currency=String(document.getElementById('swFrom')?.value||'AFN').toUpperCase();
+     if(!target)return;
+     const amount=getBalance(currency);
+     if(amount<=0){
+       if(typeof toast==='function')toast(lang()==='en'?'No available balance':(lang()==='fa'||lang()==='dr')?'موجودی قابل استفاده نیست':'د کارولو وړ بیلانس نشته');
+       return;
+     }
+     target.value=String(amount);
+     target.dispatchEvent(new Event('input',{bubbles:true}));
+     target.dispatchEvent(new Event('change',{bubbles:true}));
+     if(typeof window.quoteSwap==='function')window.quoteSwap();
+   };
+   const labelHtml='<span class="dx-max-icon">↗</span><span>'+word()+'</span>';
+   if(btn.innerHTML!==labelHtml)btn.innerHTML=labelHtml;
+   if(btn.getAttribute('aria-label')!==word())btn.setAttribute('aria-label',word());
+   document.querySelectorAll('.dx-max-row[data-dx-max-for="swAmt"]').forEach(el=>{if(el!==row)el.remove()});
+ }
+ const oldWithdraw=window.renderWithdrawMode;
+ if(typeof oldWithdraw==='function'){
+   window.renderWithdrawMode=async function(){
+     const r=await oldWithdraw.apply(this,arguments);
+     const c=String(document.getElementById('wdCur')?.value||'').toUpperCase();
+     addMax('wdAmt',()=>c);
+     return r;
+   };
+ }
+ const oldSwap=window.swap;
+ if(typeof oldSwap==='function'){
+   window.swap=function(v){
+     const r=oldSwap.apply(this,arguments);
+     addSwapMax();
+     return r;
+   };
+ }
+ document.addEventListener('change',e=>{
+   if(e.target?.id==='swFrom'){
+     // Do not remove the MAX row: the previous handler removed it but left
+     // dxMaxReady set on the input, preventing the button from being restored.
+     addSwapMax();
+   }
+ });
+ const view=document.getElementById('view');
+ if(view&&typeof MutationObserver==='function'){
+   const observer=new MutationObserver(()=>{
+     if(document.getElementById('swAmt'))addSwapMax();
+   });
+   observer.observe(view,{childList:true,subtree:true});
+ }
+ addSwapMax();
+})();
+</script>
