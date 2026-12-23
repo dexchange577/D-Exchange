@@ -871,7 +871,7 @@ function save(){try{
 let supabaseClient=null;
 function initSupabase(){try{if(supabaseClient){window.supabaseClient=supabaseClient;return true}if(!window.supabase){console.error("[DX SUPABASE] library not loaded");return false}const url=(state.db?.url||"").trim(),key=(state.db?.publishableKey||"").trim();if(!url||!key)return false;supabaseClient=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.supabaseClient=supabaseClient;return true}catch(e){console.error("[DX SUPABASE] createClient failed",e);supabaseClient=null;window.supabaseClient=null;return false}}
 function dbReady(){return !!supabaseClient||initSupabase()}
-async function dbSyncCurrent(){if(!dbReady()||!state.current)return;const u=current();if(!u||!u.id)return;try{const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;u.id=user.id;try{if(window.dxReconcileRequests)await window.dxReconcileRequests()}catch(e){console.error("[DX WALLET] reconcile failed",e)}const profile={id:user.id,first_name:u.first||"",last_name:u.last||"",email:u.email||user.email||"",phone:u.phone||"",referred_by_code:u.referredBy||null,points_balance:Number(u.points||0),};if(u.avatar)profile.avatar_url=u.avatar;else if(u.__avatarExplicitlyRemoved)profile.avatar_url=null;await supabaseClient.from("profiles").upsert(profile,{onConflict:"id"});/* wallet balances are server-owned: no client write path */const rows=(u.tx||[]).map(t=>({user_id:user.id,tx_id:String(t.txId||t.id||uid()),type:({"Deposit":"deposit","Withdraw":"withdraw","Swap":"swap","Points Redeem":"points_redeem","Points Adjustment":"points_adjustment","Easyload":"easyload"}[t.type]||"points_adjustment"),currency:String(t.currency||"AFN"),amount:Number(t.amount||0),received_amount:t.out==null?null:Number(t.out||0),fee:Number(t.fee||0),from_value:t.from||null,to_value:t.to||t.dest||t.phone||null,network:t.network||null,approval_mode:t.approvalMode||"automatic",status:t.status||"pending",balance_before:t.balanceBefore==null?null:Number(t.balanceBefore),balance_after:t.balanceAfter==null?null:Number(t.balanceAfter),provider_tx_id:t.providerTxId||t.provider_tx_id||null,metadata:t.meta||t.metadata||{},created_at:t.time||new Date().toISOString()}));if(rows.length){
+async function dbSyncCurrent(){if(!dbReady()||!state.current)return;const u=current();if(!u||!u.id)return;try{const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;u.id=user.id;try{if(window.dxReconcileRequests)await window.dxReconcileRequests()}catch(e){console.error("[DX WALLET] reconcile failed",e)}if(String(user.id)!==String(state.current))throw new Error("AUTH_IDENTITY_MISMATCH: refusing to sync another account");u.email=String(user.email||"").trim().toLowerCase();const profile={id:user.id,first_name:u.first||"",last_name:u.last||"",email:user.email||"",phone:u.phone||"",referred_by_code:u.referredBy||null,points_balance:Number(u.points||0),};if(u.avatar)profile.avatar_url=u.avatar;else if(u.__avatarExplicitlyRemoved)profile.avatar_url=null;await supabaseClient.from("profiles").upsert(profile,{onConflict:"id"});/* wallet balances are server-owned: no client write path */const rows=(u.tx||[]).map(t=>({user_id:user.id,tx_id:String(t.txId||t.id||uid()),type:({"Deposit":"deposit","Withdraw":"withdraw","Swap":"swap","Points Redeem":"points_redeem","Points Adjustment":"points_adjustment","Easyload":"easyload"}[t.type]||"points_adjustment"),currency:String(t.currency||"AFN"),amount:Number(t.amount||0),received_amount:t.out==null?null:Number(t.out||0),fee:Number(t.fee||0),from_value:t.from||null,to_value:t.to||t.dest||t.phone||null,network:t.network||null,approval_mode:t.approvalMode||"automatic",status:t.status||"pending",balance_before:t.balanceBefore==null?null:Number(t.balanceBefore),balance_after:t.balanceAfter==null?null:Number(t.balanceAfter),provider_tx_id:t.providerTxId||t.provider_tx_id||null,metadata:t.meta||t.metadata||{},created_at:t.time||new Date().toISOString()}));if(rows.length){
   /* a request that is still pending locally may only be INSERTED; it must never overwrite a row the admin has already confirmed/rejected */
   const isOpenReq=r=>(r.type==="withdraw"||r.type==="easyload"||r.type==="deposit")&&!["confirmed","completed","success","approved","paid","rejected","failed","cancelled","canceled","declined","refunded","expired"].includes(String(r.status||"pending").toLowerCase());
   const openRows=rows.filter(isOpenReq),otherRows=rows.filter(r=>!isOpenReq(r));
@@ -901,6 +901,8 @@ async function dbHydrateUserCore(authUser){
     if(pe){console.error("[DX PROFILE] read failed",pe);throw pe}
     if(we){console.error("[DX WALLET] read failed",we);throw we}
     if(te){console.error("[DX WALLET] transactions read failed",te);throw te}
+    if(profile && String(profile.id)!==String(authUser.id))throw new Error("SECURITY_ID_MISMATCH: profile does not belong to the authenticated user");
+    if(profile && String(profile.email||"").trim().toLowerCase()!==String(authUser.email||"").trim().toLowerCase())throw new Error("SECURITY_EMAIL_MISMATCH: profile email does not match the authenticated account; access blocked");
     if(!profile){
       const {data:createdProfile,error:ce}=await supabaseClient.from("profiles").insert({
         id:authUser.id,
@@ -934,7 +936,7 @@ async function dbHydrateUserCore(authUser){
     }
     const localUser=state.users.find(x=>x.id===authUser.id);
     const persistedReferralCode=String(profile.referral_code||localUser?.referralCode||(String(authUser.email||"").toLowerCase()===ADMIN_EMAIL?"1010":"")).trim();
-    const u=normalizeUser({id:authUser.id,first:profile.first_name||"",last:profile.last_name||"",email:profile.email||authUser.email||"",phone:profile.phone||"",avatar:profile.avatar_url||null,country:(authUser.user_metadata&&authUser.user_metadata.country)||profile.country||"",referralCode:persistedReferralCode,cardNumber:profile.card_number||localUser?.cardNumber||"",referredBy:profile.referred_by_code||"",role:profile.role||"user",status:profile.status||"active",balances:{AFN:Number(wallet.afn||0),USDT:Number(wallet.usdt||0)},points:Number(profile.points_balance||0),totalRef:0,activeRef:0,createdAt:profile.created_at||null,tx:(txs||[]).map(t=>({id:t.tx_id,txId:t.tx_id,type:{deposit:"Deposit",withdraw:"Withdraw",swap:"Swap",points_redeem:"Points Redeem",points_adjustment:"Points Adjustment",easyload:"Easyload"}[t.type]||t.type,amount:Number(t.amount||0),currency:t.currency,out:t.received_amount==null?null:Number(t.received_amount),fee:Number(t.fee||0),from:t.from_value||null,to:t.to_value||null,network:t.network||null,approvalMode:t.approval_mode||"automatic",status:t.status||"pending",balanceBefore:t.balance_before==null?null:Number(t.balance_before),balanceAfter:t.balance_after==null?null:Number(t.balance_after),meta:t.metadata||{},providerTxId:t.provider_tx_id||null,time:t.created_at||new Date().toISOString()}))});
+    const u=normalizeUser({id:authUser.id,first:profile.first_name||"",last:profile.last_name||"",email:authUser.email||"",phone:profile.phone||"",avatar:profile.avatar_url||null,country:(authUser.user_metadata&&authUser.user_metadata.country)||profile.country||"",referralCode:persistedReferralCode,cardNumber:profile.card_number||localUser?.cardNumber||"",referredBy:profile.referred_by_code||"",role:profile.role||"user",status:profile.status||"active",balances:{AFN:Number(wallet.afn||0),USDT:Number(wallet.usdt||0)},points:Number(profile.points_balance||0),totalRef:0,activeRef:0,createdAt:profile.created_at||null,tx:(txs||[]).map(t=>({id:t.tx_id,txId:t.tx_id,type:{deposit:"Deposit",withdraw:"Withdraw",swap:"Swap",points_redeem:"Points Redeem",points_adjustment:"Points Adjustment",easyload:"Easyload"}[t.type]||t.type,amount:Number(t.amount||0),currency:t.currency,out:t.received_amount==null?null:Number(t.received_amount),fee:Number(t.fee||0),from:t.from_value||null,to:t.to_value||null,network:t.network||null,approvalMode:t.approval_mode||"automatic",status:t.status||"pending",balanceBefore:t.balance_before==null?null:Number(t.balance_before),balanceAfter:t.balance_after==null?null:Number(t.balance_after),meta:t.metadata||{},providerTxId:t.provider_tx_id||null,time:t.created_at||new Date().toISOString()}))});
     if(persistedReferralCode && String(profile.referral_code||"")!==persistedReferralCode){
       try{const cr=await supabaseClient.from("profiles").update({referral_code:persistedReferralCode}).eq("id",authUser.id);if(cr.error)console.warn("[DX REFERRAL] code persistence failed",cr.error)}catch(e){console.warn("[DX REFERRAL] code persistence error",e)}
     }
@@ -969,6 +971,18 @@ async function dbSignIn(email,password){
    result=await supabaseClient.auth.signInWithPassword({email,password});
   }
   if(result.error)throw result.error;
+ }
+ const requestedEmail=String(email||"").trim().toLowerCase();
+ const signedInUser=result.data?.user;
+ if(!signedInUser?.id||String(signedInUser.email||"").trim().toLowerCase()!==requestedEmail){
+  try{await supabaseClient.auth.signOut({scope:"local"})}catch(_){}
+  throw new Error("SECURITY_LOGIN_IDENTITY_MISMATCH: signed-in account does not match the email entered. Please try again.");
+ }
+ const verifiedResult=await supabaseClient.auth.getUser();
+ const verifiedUser=verifiedResult?.data?.user;
+ if(verifiedResult?.error||!verifiedUser?.id||String(verifiedUser.id)!==String(signedInUser.id)||String(verifiedUser.email||"").trim().toLowerCase()!==requestedEmail){
+  try{await supabaseClient.auth.signOut({scope:"local"})}catch(_){}
+  throw new Error("SECURITY_SESSION_MISMATCH: account identity could not be verified. You have been signed out.");
  }
  const data=result.data;
  if(window.DXStartup)await window.DXStartup.runPipeline(data.session,"login");
@@ -8644,9 +8658,15 @@ async function pipeline(sess,reason){
   pipeP=(async function(){
     S.status='hydrating';S.authReady=true;
     var au=sess.user;
-    /* getUser validates the session, but a temporary network failure must NOT log the user out. */
-    /* Not awaited: every query below is authorised server-side by the JWT/RLS anyway, so waiting for this extra round trip only delayed the first paint. */
-    try{TO(supabaseClient.auth.getUser(),8000,'getUser').catch(function(e){log('AUTH','getUser check delayed',e)})}catch(e){}
+    /* Fail closed: verify the live Auth identity before loading any account data. */
+    var authCheck=await TO(supabaseClient.auth.getUser(),8000,'getUser');
+    var verifiedAuthUser=authCheck?.data?.user;
+    if(authCheck?.error||!verifiedAuthUser?.id||String(verifiedAuthUser.id)!==String(au.id)||String(verifiedAuthUser.email||"").trim().toLowerCase()!==String(au.email||"").trim().toLowerCase()){
+      try{await supabaseClient.auth.signOut({scope:'local'})}catch(_){}
+      anon('authenticated identity mismatch; local session cleared');
+      throw new Error('SECURITY_SESSION_MISMATCH: account identity could not be verified.');
+    }
+    au=verifiedAuthUser;
     var u=await TO(dbHydrateUserCore(au),10000,'profile+wallet');
     if(!u)throw new Error('Account data could not be loaded');
     S.profileReady=true;S.walletReady=true;
