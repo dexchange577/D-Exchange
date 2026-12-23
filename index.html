@@ -716,8 +716,12 @@ html,body{width:100%;height:100%;max-width:100%;overflow:hidden!important;oversc
 </style>
 
 
-<style id="dx-auth-mobile-scroll-fix-v1">
-/* Fix: registration/login must remain vertically scrollable on short mobile screens. */
+<style id="dx-auth-mobile-scroll-fix-v2">
+/*
+  Preserve the original AUTH visibility contract. The previous v1 rule used
+  display:flex!important, which overrode .hidden{display:none!important} and
+  kept the registration screen visible behind every application view.
+*/
 html, body { min-height:100%; }
 #auth {
   box-sizing:border-box !important;
@@ -728,28 +732,22 @@ html, body { min-height:100%; }
   overflow-y:auto !important;
   -webkit-overflow-scrolling:touch !important;
   overscroll-behavior-y:contain !important;
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
+  /* Do not set display: original grid + .hidden control visibility. */
+  align-content:start !important;
+  justify-items:center !important;
+  grid-auto-rows:max-content !important;
   padding-top:max(18px, env(safe-area-inset-top, 0px)) !important;
   padding-right:18px !important;
   padding-bottom:max(24px, env(safe-area-inset-bottom, 0px)) !important;
   padding-left:18px !important;
 }
-#auth > .auth {
-  flex:0 0 auto !important;
-  width:min(540px,100%) !important;
-  margin-top:auto !important;
-  margin-bottom:auto !important;
-}
+#auth > .auth { width:min(540px,100%) !important; margin:0 auto !important; }
 #regForm { padding-bottom:8px; }
 #regForm #dxCreateAccountBtn { display:block; position:relative; z-index:2; margin-top:8px; }
 @media (max-height:760px) {
-  #auth { justify-content:flex-start !important; }
-  #auth > .auth { margin-top:0 !important; margin-bottom:0 !important; }
+  #auth { align-content:start !important; }
   .authlogo { width:104px !important; height:104px !important; margin-bottom:6px !important; }
-  .auth { padding:16px !important; }
+  #auth > .auth { padding:16px !important; }
 }
 </style>
 
